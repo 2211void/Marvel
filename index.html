@@ -1,17 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" class="dark">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
-    <title>MARVEL // ARCHIVE 616 — Spatial Dossier</title>
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+    <title>MARVEL // ARCHIVE 616 — Endgame Dossier</title>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Fonts: Plus Jakarta Sans (iOS SF Pro counterpart), Cormorant Garamond & JetBrains Mono -->
+    <!-- Fonts: Plus Jakarta Sans, Cormorant Garamond & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
     <script>
         tailwind.config = {
@@ -64,7 +68,7 @@
             padding-bottom: env(safe-area-inset-bottom);
         }
 
-        /* Apple VisionOS / iOS 18 Frosted Glass Material */
+        /* Apple VisionOS / iOS Frosted Glass Material */
         .ios-glass {
             background: linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 100%);
             backdrop-filter: blur(35px) saturate(190%);
@@ -80,16 +84,18 @@
             border: 1px solid rgba(255, 255, 255, 0.1);
             transition: all 0.28s var(--ease-ios);
         }
+
         .ios-glass-pill:hover {
             background: rgba(255, 255, 255, 0.12);
             border-color: rgba(255, 255, 255, 0.22);
             transform: translateY(-1px);
         }
+
         .ios-glass-pill:active {
             transform: scale(0.96);
         }
 
-        /* Ambient Dynamic Color Glows */
+        /* Dynamic Color Glows */
         .ambient-orb {
             position: fixed;
             border-radius: 9999px;
@@ -115,21 +121,23 @@
             position: absolute;
             inset: 0;
             border-radius: inherit;
-            background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.25) 0%, transparent 60%);
+            background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.25) 0%, transparent 60%);
             opacity: 0;
             pointer-events: none;
             mix-blend-mode: overlay;
             transition: opacity 0.2s ease;
         }
 
-        /* iOS Bottom Sheet Modal Animations */
+        /* Sheet & Modals */
         #iosSheet {
             transition: transform 0.45s var(--ease-ios), opacity 0.35s ease;
         }
+
         #iosSheet.closed {
             transform: translateY(105%);
             pointer-events: none;
         }
+
         #iosSheetBackdrop.closed {
             opacity: 0;
             pointer-events: none;
@@ -146,12 +154,12 @@
 
         /* Stat fill progress bar with shimmer */
         .stat-progress {
-            background: linear-gradient(90deg, rgba(255,255,255,0.4) 0%, var(--accent) 100%);
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.4) 0%, var(--accent) 100%);
             box-shadow: 0 0 12px var(--accent-glow);
             transition: width 0.7s var(--ease-ios);
         }
 
-        /* iOS Floating Tab Bar Indicator */
+        /* Tab Bar Indicator */
         .nav-tab-active {
             background: rgba(255, 255, 255, 0.15);
             color: #ffffff !important;
@@ -162,6 +170,7 @@
         #iosToast {
             transition: all 0.4s var(--ease-spring);
         }
+
         #iosToast.hidden-toast {
             opacity: 0;
             transform: translate(-50%, -30px) scale(0.92);
@@ -169,32 +178,45 @@
         }
 
         /* Hide scrollbars */
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
     </style>
 </head>
+
 <body class="min-h-screen flex flex-col justify-between relative selection:bg-white selection:text-black">
 
     <!-- Texture Grain Overlay -->
     <div class="grain-layer"></div>
 
-    <!-- Ambient Mesh Glows that dynamically tint to the active hero -->
-    <div id="orb1" class="ambient-orb w-[36rem] h-[36rem] -top-32 -left-20 opacity-40" style="background-color: var(--accent);"></div>
-    <div id="orb2" class="ambient-orb w-[32rem] h-[32rem] -bottom-24 -right-16 opacity-35" style="background-color: var(--accent);"></div>
+    <!-- Ambient Mesh Glows -->
+    <div id="orb1" class="ambient-orb w-[36rem] h-[36rem] -top-32 -left-20 opacity-40"
+        style="background-color: var(--accent);"></div>
+    <div id="orb2" class="ambient-orb w-[32rem] h-[32rem] -bottom-24 -right-16 opacity-35"
+        style="background-color: var(--accent);"></div>
 
     <!-- iOS DYNAMIC ISLAND & TOP STATUS BAR -->
     <div class="fixed top-3 left-0 right-0 z-50 flex justify-center px-4 pointer-events-none">
-        <div id="dynamicIsland" class="pointer-events-auto ios-glass px-4 py-2 rounded-full flex items-center gap-3 transition-all duration-400 ease-ios border border-white/15 shadow-2xl">
+        <div id="dynamicIsland"
+            class="pointer-events-auto ios-glass px-4 py-2 rounded-full flex items-center gap-3 transition-all duration-400 ease-ios border border-white/15 shadow-2xl">
             <!-- Active Hero Pulse Indicator -->
             <div class="flex items-center gap-2">
-                <span id="islandPulse" class="w-2.5 h-2.5 rounded-full animate-ping" style="background-color: var(--accent);"></span>
-                <span id="islandHeroName" class="font-mono text-xs font-semibold tracking-wider uppercase text-zinc-100">Iron Man</span>
+                <span id="islandPulse" class="w-2.5 h-2.5 rounded-full animate-ping"
+                    style="background-color: var(--accent);"></span>
+                <span id="islandHeroName"
+                    class="font-mono text-xs font-semibold tracking-wider uppercase text-zinc-100">Iron Man</span>
             </div>
 
             <div class="h-3 w-[1px] bg-white/20"></div>
 
             <!-- Spatial Audio Frequency Bars -->
-            <div id="soundWave" class="flex items-end gap-[2px] h-3 cursor-pointer py-0.5" onclick="toggleAudio()" title="Toggle Spatial Audio">
+            <div id="soundWave" class="flex items-end gap-[2px] h-3 cursor-pointer py-0.5" onclick="toggleAudio()"
+                title="Toggle Sound Synthesizer">
                 <span class="w-[2px] bg-zinc-400 h-1 rounded-full transition-all duration-300 wave-bar"></span>
                 <span class="w-[2px] bg-zinc-400 h-3 rounded-full transition-all duration-300 wave-bar"></span>
                 <span class="w-[2px] bg-zinc-400 h-2 rounded-full transition-all duration-300 wave-bar"></span>
@@ -202,7 +224,8 @@
             </div>
 
             <!-- Quick Action: Search -->
-            <button onclick="toggleSearchModal(true)" class="text-zinc-400 hover:text-white transition-colors pl-1" title="Spotlight Search (/)">
+            <button onclick="toggleSearchModal(true)" class="text-zinc-400 hover:text-white transition-colors pl-1"
+                title="Spotlight Search (/)">
                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <circle cx="11" cy="11" r="8"></circle>
                     <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
@@ -212,138 +235,180 @@
     </div>
 
     <!-- iOS INTERACTIVE TOAST NOTIFICATION -->
-    <div id="iosToast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 ios-glass px-5 py-2.5 rounded-full flex items-center gap-2.5 shadow-2xl hidden-toast border border-white/20">
+    <div id="iosToast"
+        class="fixed top-16 left-1/2 -translate-x-1/2 z-50 ios-glass px-5 py-2.5 rounded-full flex items-center gap-2.5 shadow-2xl hidden-toast border border-white/20">
         <span id="toastIcon" class="text-sm">✓</span>
-        <span id="toastMessage" class="text-xs font-mono font-medium tracking-wide text-zinc-200">Dossier copied to clipboard</span>
+        <span id="toastMessage" class="text-xs font-mono font-medium tracking-wide text-zinc-200">Dossier copied to
+            clipboard</span>
     </div>
 
     <!-- MAIN EDITORIAL APP VIEW CONTAINER -->
-    <main class="relative z-10 flex-grow w-full max-w-6xl mx-auto px-4 sm:px-8 pt-20 pb-28 flex flex-col justify-center">
+    <main
+        class="relative z-10 flex-grow w-full max-w-6xl mx-auto px-4 sm:px-8 pt-20 pb-28 flex flex-col justify-center">
 
         <!-- ==========================================
              VIEW 01: HERO SHOWCASE (SPATIAL 3D TILT)
              ========================================== -->
         <section id="view-showcase" class="app-view space-y-6">
-            
+
             <!-- Showcase Card -->
             <div class="perspective-stage">
-                <div id="heroCard3D" class="tilt-card ios-glass rounded-[2.5rem] p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+                <div id="heroCard3D"
+                    class="tilt-card ios-glass rounded-[2.5rem] p-6 sm:p-10 lg:p-12 relative overflow-hidden">
                     <!-- Holographic Glare -->
                     <div id="cardGlare" class="tilt-card-glare"></div>
 
                     <!-- Ambient Glow Accent Bar -->
-                    <div class="absolute top-0 left-12 right-12 h-[1.5px]" style="background: linear-gradient(90deg, transparent, var(--accent), transparent);"></div>
+                    <div class="absolute top-0 left-12 right-12 h-[1.5px]"
+                        style="background: linear-gradient(90deg, transparent, var(--accent), transparent);"></div>
 
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                        
-                        <!-- Left Column: Portrait, Vector Crest & Interactive Actions (5 cols) -->
+
+                        <!-- Left Column: Portrait & Crest (5 cols) -->
                         <div class="lg:col-span-5 flex flex-col items-center justify-between gap-4">
-                            
+
                             <!-- Index & Telemetry Pill -->
-                            <div class="w-full flex items-center justify-between text-[11px] font-mono tracking-widest text-zinc-400 px-1">
+                            <div
+                                class="w-full flex items-center justify-between text-[11px] font-mono tracking-widest text-zinc-400 px-1">
                                 <span id="heroNumPill" class="flex items-center gap-2">
-                                    <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent);"></span>
-                                    NO. 01 // 616
+                                    <span class="w-1.5 h-1.5 rounded-full"
+                                        style="background-color: var(--accent);"></span>
+                                    NO. 01 // ENDGAME
                                 </span>
-                                <span id="heroSecurityClearance" class="uppercase text-zinc-400">CLASSIFIED: LEVEL 9</span>
+                                <span id="heroSecurityClearance" class="uppercase text-zinc-400">CLASSIFIED: LEVEL
+                                    9</span>
                             </div>
 
                             <!-- Cinematic Portrait Frame with 3D Float -->
-                            <div class="relative w-full aspect-[4/5] max-w-[340px] rounded-[2rem] overflow-hidden border border-white/20 shadow-2xl group bg-zinc-950">
-                                
+                            <div
+                                class="relative w-full aspect-[4/5] max-w-[340px] rounded-[2rem] overflow-hidden border border-white/20 shadow-2xl group bg-zinc-950">
+
                                 <!-- Photographic Image Element -->
                                 <img id="heroPortrait"
-                                     src="https://images.unsplash.com/photo-1635863138275-d9b33299680b?auto=format&fit=crop&w=1000&q=85"
-                                     alt="Hero Visual"
-                                     class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105" />
+                                    src="https://images.unsplash.com/photo-1635863138275-d9b33299680b?auto=format&fit=crop&w=1000&q=85"
+                                    alt="Hero Visual"
+                                    class="w-full h-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105" />
 
-                                <!-- Vignette & Accent Mesh Overlay -->
-                                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent opacity-85"></div>
-                                <div class="absolute inset-0 opacity-20 mix-blend-color-dodge transition-colors duration-700" style="background: radial-gradient(circle at top right, var(--accent), transparent 60%);"></div>
-
-                                <!-- Floating Vector Crest Emblem Badge in Top-Right Corner -->
-                                <div class="absolute top-4 right-4 w-12 h-12 rounded-2xl ios-glass flex items-center justify-center p-2.5 text-white shadow-xl transition-transform duration-300 group-hover:scale-110">
-                                    <div id="heroEmblemSvg" class="w-full h-full flex items-center justify-center"></div>
+                                <!-- Vignette Overlay -->
+                                <div
+                                    class="absolute inset-0 bg-gradient-to-t from-black via-black/30 to-transparent opacity-85">
+                                </div>
+                                <div class="absolute inset-0 opacity-20 mix-blend-color-dodge transition-colors duration-700"
+                                    style="background: radial-gradient(circle at top right, var(--accent), transparent 60%);">
                                 </div>
 
-                                <!-- Favorite Bookmark Button in Top-Left Corner -->
-                                <button id="heroBookmarkBtn" onclick="toggleBookmarkActiveHero()" class="absolute top-4 left-4 w-10 h-10 rounded-full ios-glass flex items-center justify-center text-zinc-300 hover:text-amber-400 transition-all active:scale-90" title="Bookmark Hero">
-                                    <svg id="bookmarkStar" class="w-4 h-4 fill-none stroke-currentColor stroke-2" viewBox="0 0 24 24">
-                                        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+                                <!-- Floating Crest Badge -->
+                                <div
+                                    class="absolute top-4 right-4 w-12 h-12 rounded-2xl ios-glass flex items-center justify-center p-2.5 text-white shadow-xl transition-transform duration-300 group-hover:scale-110">
+                                    <div id="heroEmblemSvg" class="w-full h-full flex items-center justify-center">
+                                    </div>
+                                </div>
+
+                                <!-- Bookmark Button -->
+                                <button id="heroBookmarkBtn" onclick="toggleBookmarkActiveHero()"
+                                    class="absolute top-4 left-4 w-10 h-10 rounded-full ios-glass flex items-center justify-center text-zinc-300 hover:text-amber-400 transition-all active:scale-90"
+                                    title="Bookmark Hero">
+                                    <svg id="bookmarkStar" class="w-4 h-4 fill-none stroke-currentColor stroke-2"
+                                        viewBox="0 0 24 24">
+                                        <polygon
+                                            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
                                     </svg>
                                 </button>
 
-                                <!-- Bottom Portrait Metadata -->
+                                <!-- Bottom Metadata -->
                                 <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between">
                                     <div>
-                                        <span class="block font-mono text-[9px] tracking-[0.25em] uppercase text-zinc-400">AUTHENTICATED CAPTURE</span>
-                                        <span id="heroPhotoCaption" class="font-serif italic text-sm text-zinc-100 font-medium">Mark LXXXV Telemetry</span>
+                                        <span
+                                            class="block font-mono text-[9px] tracking-[0.25em] uppercase text-zinc-400">AUTHENTICATED
+                                            CAPTURE</span>
+                                        <span id="heroPhotoCaption"
+                                            class="font-serif italic text-sm text-zinc-100 font-medium">Mark LXXXV
+                                            Telemetry</span>
                                     </div>
                                     <div class="flex items-center gap-1.5 pb-0.5">
-                                        <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent);"></span>
+                                        <span class="w-1.5 h-1.5 rounded-full"
+                                            style="background-color: var(--accent);"></span>
                                         <span class="font-mono text-[10px] text-zinc-300">ACTIVE</span>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- iOS Glass Action Bar (Deep Dossier & Share) -->
+                            <!-- iOS Glass Action Bar -->
                             <div class="w-full max-w-[340px] flex items-center justify-between gap-2.5 pt-1">
-                                <button onclick="openDeepSheet()" class="flex-1 ios-glass-pill py-2.5 px-4 rounded-xl font-mono text-xs tracking-wider flex items-center justify-center gap-2 text-zinc-200 hover:text-white">
+                                <button onclick="openDeepSheet()"
+                                    class="flex-1 ios-glass-pill py-2.5 px-4 rounded-xl font-mono text-xs tracking-wider flex items-center justify-center gap-2 text-zinc-200 hover:text-white">
                                     <span>DEEP DOSSIER</span>
-                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M7 17l9.2-9.2M17 17V8H8"/></svg>
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"
+                                        viewBox="0 0 24 24">
+                                        <path d="M7 17l9.2-9.2M17 17V8H8" />
+                                    </svg>
                                 </button>
-                                <button onclick="shareDossier()" class="ios-glass-pill p-2.5 rounded-xl text-zinc-300 hover:text-white" title="Copy Dossier">
-                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13"/>
+                                <button onclick="shareDossier()"
+                                    class="ios-glass-pill p-2.5 rounded-xl text-zinc-300 hover:text-white"
+                                    title="Copy Dossier">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2"
+                                        viewBox="0 0 24 24">
+                                        <path d="M4 12v8a2 2 0 002 2h12a2 2 0 002-2v-8M16 6l-4-4-4 4M12 2v13" />
                                     </svg>
                                 </button>
                             </div>
                         </div>
 
-                        <!-- Right Column: Editorial Typography, Attributes, Combat Log (7 cols) -->
+                        <!-- Right Column: Editorial Typography, Attributes (7 cols) -->
                         <div id="dossierContent" class="lg:col-span-7 flex flex-col justify-between space-y-6">
-                            
+
                             <!-- Identity & Classification -->
                             <div>
                                 <div class="flex items-center gap-2 mb-2 flex-wrap">
-                                    <span id="heroClassBadge" class="ios-glass-pill px-3 py-1 rounded-full font-mono text-[10px] tracking-wider uppercase text-zinc-300">
+                                    <span id="heroClassBadge"
+                                        class="ios-glass-pill px-3 py-1 rounded-full font-mono text-[10px] tracking-wider uppercase text-zinc-300">
                                         Genius Architect
                                     </span>
-                                    <span id="heroAffiliationBadge" class="ios-glass-pill px-3 py-1 rounded-full font-mono text-[10px] tracking-wider uppercase text-zinc-400">
+                                    <span id="heroAffiliationBadge"
+                                        class="ios-glass-pill px-3 py-1 rounded-full font-mono text-[10px] tracking-wider uppercase text-zinc-400">
                                         Avengers
                                     </span>
-                                    <span id="heroOriginBadge" class="ios-glass-pill px-3 py-1 rounded-full font-mono text-[10px] tracking-wider text-zinc-400">
-                                        Malibu, Earth-616
+                                    <span id="heroOriginBadge"
+                                        class="ios-glass-pill px-3 py-1 rounded-full font-mono text-[10px] tracking-wider text-zinc-400">
+                                        Earth-616
                                     </span>
                                 </div>
-                                <h2 id="heroRealName" class="font-mono text-xs tracking-[0.25em] uppercase text-zinc-400">
+                                <h2 id="heroRealName"
+                                    class="font-mono text-xs tracking-[0.25em] uppercase text-zinc-400">
                                     ANTHONY EDWARD STARK
                                 </h2>
-                                <h1 id="heroAlias" class="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-white leading-[1.05] mt-1">
+                                <h1 id="heroAlias"
+                                    class="font-serif text-5xl sm:text-6xl lg:text-7xl font-semibold tracking-tight text-white leading-[1.05] mt-1">
                                     Iron Man
                                 </h1>
                             </div>
 
-                            <!-- Editorial Serif Quote -->
+                            <!-- Quote -->
                             <blockquote class="relative pl-4 border-l-2" style="border-color: var(--accent);">
-                                <p id="heroQuote" class="font-serif italic text-xl sm:text-2xl text-zinc-100 font-normal leading-snug">
-                                    “Genius, billionaire, playboy, philanthropist.”
+                                <p id="heroQuote"
+                                    class="font-serif italic text-xl sm:text-2xl text-zinc-100 font-normal leading-snug">
+                                    “I love you 3000.”
                                 </p>
                             </blockquote>
 
                             <!-- Bio description -->
-                            <p id="heroBio" class="font-sans text-sm sm:text-[15px] text-zinc-300 font-light leading-relaxed">
-                                Clad in a self-engineered cybernetic suit powered by a miniaturized Arc Reactor, Tony Stark defends humanity with unmatched technological foresight and supersonic precision.
+                            <p id="heroBio"
+                                class="font-sans text-sm sm:text-[15px] text-zinc-300 font-light leading-relaxed">
+                                Clad in nanotech armor with the Nano Gauntlet, Stark executes the final act to restore
+                                the universe.
                             </p>
 
-                            <!-- iOS Capability Sliders -->
+                            <!-- Capability Telemetry -->
                             <div class="pt-2 space-y-3.5">
-                                <div class="flex items-center justify-between text-xs font-mono tracking-widest text-zinc-400 uppercase">
+                                <div
+                                    class="flex items-center justify-between text-xs font-mono tracking-widest text-zinc-400 uppercase">
                                     <span class="flex items-center gap-1.5">
-                                        <span class="w-1.5 h-1.5 rounded-full" style="background-color: var(--accent);"></span>
-                                        CAPABILITY TELEMETRY
+                                        <span class="w-1.5 h-1.5 rounded-full"
+                                            style="background-color: var(--accent);"></span>
+                                        COMBAT METRICS
                                     </span>
-                                    <span id="heroCombatRating" class="text-white font-bold">POWER INDEX: 94 / 100</span>
+                                    <span id="heroCombatRating" class="text-white font-bold">POWER INDEX: 95 /
+                                        100</span>
                                 </div>
 
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3.5">
@@ -354,7 +419,8 @@
                                             <span id="valStrength" class="text-white">85</span>
                                         </div>
                                         <div class="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
-                                            <div id="barStrength" class="h-full rounded-full stat-progress" style="width: 85%;"></div>
+                                            <div id="barStrength" class="h-full rounded-full stat-progress"
+                                                style="width: 85%;"></div>
                                         </div>
                                     </div>
 
@@ -365,7 +431,8 @@
                                             <span id="valIntelligence" class="text-white">100</span>
                                         </div>
                                         <div class="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
-                                            <div id="barIntelligence" class="h-full rounded-full stat-progress" style="width: 100%;"></div>
+                                            <div id="barIntelligence" class="h-full rounded-full stat-progress"
+                                                style="width: 100%;"></div>
                                         </div>
                                     </div>
 
@@ -376,7 +443,8 @@
                                             <span id="valSpeed" class="text-white">88</span>
                                         </div>
                                         <div class="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
-                                            <div id="barSpeed" class="h-full rounded-full stat-progress" style="width: 88%;"></div>
+                                            <div id="barSpeed" class="h-full rounded-full stat-progress"
+                                                style="width: 88%;"></div>
                                         </div>
                                     </div>
 
@@ -384,21 +452,22 @@
                                     <div class="space-y-1.5">
                                         <div class="flex justify-between text-xs font-mono">
                                             <span class="text-zinc-400">Combat Mastery</span>
-                                            <span id="valCombat" class="text-white">82</span>
+                                            <span id="valCombat" class="text-white">84</span>
                                         </div>
                                         <div class="h-1.5 w-full bg-white/10 rounded-full overflow-hidden">
-                                            <div id="barCombat" class="h-full rounded-full stat-progress" style="width: 82%;"></div>
+                                            <div id="barCombat" class="h-full rounded-full stat-progress"
+                                                style="width: 84%;"></div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- Signature Relics & Abilities Pills -->
+                            <!-- Abilities Pills -->
                             <div class="pt-2">
-                                <span class="block font-mono text-[10px] tracking-widest uppercase text-zinc-500 mb-2">INTEGRATED ARSENAL & ABILITIES</span>
-                                <div id="heroGearPills" class="flex flex-wrap gap-2">
-                                    <!-- Populated via JS -->
-                                </div>
+                                <span
+                                    class="block font-mono text-[10px] tracking-widest uppercase text-zinc-500 mb-2">ENDGAME
+                                    ARSENAL & ABILITIES</span>
+                                <div id="heroGearPills" class="flex flex-wrap gap-2"></div>
                             </div>
 
                         </div>
@@ -406,26 +475,36 @@
                 </div>
             </div>
 
-            <!-- iOS Floating Character Selector Dock -->
+            <!-- Floating Character Selector Dock -->
             <div class="w-full flex flex-col items-center gap-2 pt-2">
-                <div class="ios-glass rounded-full p-1.5 max-w-3xl w-full flex items-center justify-between gap-1 shadow-2xl border border-white/15">
+                <div
+                    class="ios-glass rounded-full p-1.5 max-w-4xl w-full flex items-center justify-between gap-1 shadow-2xl border border-white/15">
                     <!-- Previous Button -->
-                    <button onclick="navigateHero(-1)" class="w-9 h-9 rounded-full flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/10 transition-all shrink-0 active:scale-95" aria-label="Previous Hero">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 19l-7-7 7-7"/></svg>
+                    <button onclick="navigateHero(-1)"
+                        class="w-9 h-9 rounded-full flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/10 transition-all shrink-0 active:scale-95"
+                        aria-label="Previous Hero">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M15 19l-7-7 7-7" />
+                        </svg>
                     </button>
 
                     <!-- Avatar Dock Pills Container -->
-                    <div id="iosAvatarDock" class="flex items-center gap-2 overflow-x-auto no-scrollbar px-2 py-0.5 flex-grow justify-start sm:justify-center">
+                    <div id="iosAvatarDock"
+                        class="flex items-center gap-2 overflow-x-auto no-scrollbar px-2 py-0.5 flex-grow justify-start">
                         <!-- Populated via JS -->
                     </div>
 
                     <!-- Next Button -->
-                    <button onclick="navigateHero(1)" class="w-9 h-9 rounded-full flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/10 transition-all shrink-0 active:scale-95" aria-label="Next Hero">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+                    <button onclick="navigateHero(1)"
+                        class="w-9 h-9 rounded-full flex items-center justify-center text-zinc-400 hover:text-white hover:bg-white/10 transition-all shrink-0 active:scale-95"
+                        aria-label="Next Hero">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M9 5l7 7-7 7" />
+                        </svg>
                     </button>
                 </div>
                 <span class="font-mono text-[10px] tracking-[0.2em] uppercase text-zinc-500">
-                    Use Arrow Keys • Tap or Swipe to Inspect
+                    Use Arrow Keys • Tap Pill or Swipe to Inspect
                 </span>
             </div>
 
@@ -437,24 +516,36 @@
         <section id="view-roster" class="app-view hidden space-y-6">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div>
-                    <span class="font-mono text-xs tracking-[0.2em] uppercase text-zinc-400">PERSONNEL DIRECTORY // EARTH-616</span>
-                    <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-white mt-1">Classified Operatives</h2>
+                    <span class="font-mono text-xs tracking-[0.2em] uppercase text-zinc-400">PERSONNEL DIRECTORY //
+                        ENDGAME</span>
+                    <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-white mt-1">Battle of Earth Roster
+                    </h2>
                 </div>
 
-                <!-- iOS Segmented Filter Control -->
-                <div class="ios-glass p-1 rounded-full flex items-center gap-1 overflow-x-auto no-scrollbar">
-                    <button onclick="filterRoster('ALL')" data-filter="ALL" class="roster-pill px-4 py-1.5 rounded-full font-mono text-xs tracking-wider uppercase transition-all duration-300 nav-tab-active">All</button>
-                    <button onclick="filterRoster('Avengers')" data-filter="Avengers" class="roster-pill px-4 py-1.5 rounded-full font-mono text-xs tracking-wider uppercase transition-all duration-300 text-zinc-400 hover:text-white">Avengers</button>
-                    <button onclick="filterRoster('Cosmic')" data-filter="Cosmic" class="roster-pill px-4 py-1.5 rounded-full font-mono text-xs tracking-wider uppercase transition-all duration-300 text-zinc-400 hover:text-white">Mystic & Cosmic</button>
-                    <button onclick="filterRoster('Wakanda')" data-filter="Wakanda" class="roster-pill px-4 py-1.5 rounded-full font-mono text-xs tracking-wider uppercase transition-all duration-300 text-zinc-400 hover:text-white">Sovereign & S.H.I.E.L.D.</button>
-                    <button onclick="filterRoster('SAVED')" data-filter="SAVED" class="roster-pill px-4 py-1.5 rounded-full font-mono text-xs tracking-wider uppercase transition-all duration-300 text-amber-400 hover:text-amber-300 flex items-center gap-1.5">
+                <!-- Segmented Filter Control -->
+                <div class="ios-glass p-1 rounded-full flex items-center gap-1 overflow-x-auto no-scrollbar max-w-full">
+                    <button onclick="filterRoster('ALL')" data-filter="ALL"
+                        class="roster-pill px-4 py-1.5 rounded-full font-mono text-xs tracking-wider uppercase transition-all duration-300 nav-tab-active shrink-0">All</button>
+                    <button onclick="filterRoster('TimeHeist')" data-filter="TimeHeist"
+                        class="roster-pill px-4 py-1.5 rounded-full font-mono text-xs tracking-wider uppercase transition-all duration-300 text-zinc-400 hover:text-white shrink-0">Time
+                        Heist</button>
+                    <button onclick="filterRoster('Avengers')" data-filter="Avengers"
+                        class="roster-pill px-4 py-1.5 rounded-full font-mono text-xs tracking-wider uppercase transition-all duration-300 text-zinc-400 hover:text-white shrink-0">Avengers</button>
+                    <button onclick="filterRoster('Cosmic')" data-filter="Cosmic"
+                        class="roster-pill px-4 py-1.5 rounded-full font-mono text-xs tracking-wider uppercase transition-all duration-300 text-zinc-400 hover:text-white shrink-0">Cosmic
+                        & Mystic</button>
+                    <button onclick="filterRoster('Wakanda')" data-filter="Wakanda"
+                        class="roster-pill px-4 py-1.5 rounded-full font-mono text-xs tracking-wider uppercase transition-all duration-300 text-zinc-400 hover:text-white shrink-0">Wakanda
+                        & Forces</button>
+                    <button onclick="filterRoster('SAVED')" data-filter="SAVED"
+                        class="roster-pill px-4 py-1.5 rounded-full font-mono text-xs tracking-wider uppercase transition-all duration-300 text-amber-400 hover:text-amber-300 flex items-center gap-1.5 shrink-0">
                         <span>★</span> Saved
                     </button>
                 </div>
             </div>
 
             <!-- Roster Gallery Grid -->
-            <div id="rosterCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div id="rosterCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
                 <!-- Injected via JS -->
             </div>
         </section>
@@ -464,8 +555,9 @@
              ========================================== -->
         <section id="view-arsenal" class="app-view hidden space-y-6">
             <div>
-                <span class="font-mono text-xs tracking-[0.2em] uppercase text-zinc-400">VAULT ARTIFACTS // LEVEL 9 CLEARANCE</span>
-                <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-white mt-1">Signature Relics & Armor</h2>
+                <span class="font-mono text-xs tracking-[0.2em] uppercase text-zinc-400">ENDGAME ARTIFACTS // LEVEL 10
+                    CLEARANCE</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-white mt-1">Quantum Relics & Weapons</h2>
             </div>
 
             <div id="arsenalGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -478,8 +570,9 @@
              ========================================== -->
         <section id="view-chronology" class="app-view hidden space-y-6">
             <div>
-                <span class="font-mono text-xs tracking-[0.2em] uppercase text-zinc-400">SACRED TIMELINE // MULTIVERSAL EVENTS</span>
-                <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-white mt-1">Earth-616 Chronology</h2>
+                <span class="font-mono text-xs tracking-[0.2em] uppercase text-zinc-400">ENDGAME TIMELINE // QUANTUM
+                    RECLAMATION</span>
+                <h2 class="font-serif text-4xl sm:text-5xl font-semibold text-white mt-1">Mission Log: 2018–2023</h2>
             </div>
 
             <div class="ios-glass rounded-[2rem] p-6 sm:p-10 border border-white/10">
@@ -491,104 +584,127 @@
 
     </main>
 
-    <!-- ==========================================
-         iOS FLOATING GLASS BOTTOM NAVIGATION DOCK
-         ========================================== -->
+    <!-- FLOATING BOTTOM NAVIGATION DOCK -->
     <nav class="fixed bottom-4 left-0 right-0 z-40 flex justify-center px-4 pointer-events-none">
-        <div class="pointer-events-auto ios-glass px-2 py-1.5 rounded-full flex items-center gap-1 sm:gap-2 shadow-2xl border border-white/20">
-            <button onclick="switchView('showcase')" data-tab="showcase" class="nav-btn px-4 py-2 rounded-full font-mono text-xs tracking-wider uppercase transition-all duration-300 nav-tab-active flex items-center gap-2">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+        <div
+            class="pointer-events-auto ios-glass px-2 py-1.5 rounded-full flex items-center gap-1 sm:gap-2 shadow-2xl border border-white/20">
+            <button onclick="switchView('showcase')" data-tab="showcase"
+                class="nav-btn px-4 py-2 rounded-full font-mono text-xs tracking-wider uppercase transition-all duration-300 nav-tab-active flex items-center gap-2">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path
+                        d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
+                </svg>
                 <span>Dossier</span>
             </button>
-            <button onclick="switchView('roster')" data-tab="roster" class="nav-btn px-4 py-2 rounded-full font-mono text-xs tracking-wider uppercase transition-all duration-300 text-zinc-400 hover:text-white flex items-center gap-2">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+            <button onclick="switchView('roster')" data-tab="roster"
+                class="nav-btn px-4 py-2 rounded-full font-mono text-xs tracking-wider uppercase transition-all duration-300 text-zinc-400 hover:text-white flex items-center gap-2">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" />
+                </svg>
                 <span>Roster</span>
             </button>
-            <button onclick="switchView('arsenal')" data-tab="arsenal" class="nav-btn px-4 py-2 rounded-full font-mono text-xs tracking-wider uppercase transition-all duration-300 text-zinc-400 hover:text-white flex items-center gap-2">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+            <button onclick="switchView('arsenal')" data-tab="arsenal"
+                class="nav-btn px-4 py-2 rounded-full font-mono text-xs tracking-wider uppercase transition-all duration-300 text-zinc-400 hover:text-white flex items-center gap-2">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                    <polyline points="2 17 12 22 22 17" />
+                    <polyline points="2 12 12 17 22 12" />
+                </svg>
                 <span>Arsenal</span>
             </button>
-            <button onclick="switchView('chronology')" data-tab="chronology" class="nav-btn px-4 py-2 rounded-full font-mono text-xs tracking-wider uppercase transition-all duration-300 text-zinc-400 hover:text-white flex items-center gap-2">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <button onclick="switchView('chronology')" data-tab="chronology"
+                class="nav-btn px-4 py-2 rounded-full font-mono text-xs tracking-wider uppercase transition-all duration-300 text-zinc-400 hover:text-white flex items-center gap-2">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                </svg>
                 <span>Timeline</span>
             </button>
         </div>
     </nav>
 
-    <!-- ==========================================
-         iOS MODAL: SPOTLIGHT SEARCH OVERLAY
-         ========================================== -->
-    <div id="searchBackdrop" class="fixed inset-0 bg-black/70 backdrop-blur-md z-50 transition-opacity duration-300 opacity-0 pointer-events-none flex items-start justify-center pt-20 px-4">
-        <div id="searchBox" class="w-full max-w-xl ios-glass rounded-3xl p-4 sm:p-6 shadow-2xl border border-white/20 scale-95 transition-transform duration-300">
+    <!-- SPOTLIGHT SEARCH OVERLAY -->
+    <div id="searchBackdrop"
+        class="fixed inset-0 bg-black/70 backdrop-blur-md z-50 transition-opacity duration-300 opacity-0 pointer-events-none flex items-start justify-center pt-20 px-4"
+        onclick="if(event.target === this) toggleSearchModal(false)">
+        <div id="searchBox"
+            class="w-full max-w-xl ios-glass rounded-3xl p-4 sm:p-6 shadow-2xl border border-white/20 scale-95 transition-transform duration-300">
             <div class="flex items-center gap-3 border-b border-white/10 pb-3">
-                <svg class="w-5 h-5 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg class="w-5 h-5 text-zinc-400" fill="none" stroke="currentColor" stroke-width="2"
+                    viewBox="0 0 24 24">
                     <circle cx="11" cy="11" r="8"></circle>
                     <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
-                <input id="searchInput" type="text" placeholder="Search hero, power, origin, or relic..."
-                       class="w-full bg-transparent text-white placeholder-zinc-500 font-sans text-base focus:outline-none"
-                       oninput="handleSearch(this.value)">
-                <button onclick="toggleSearchModal(false)" class="text-xs font-mono px-2 py-1 rounded bg-white/10 text-zinc-400 hover:text-white">ESC</button>
+                <input id="searchInput" type="text" placeholder="Search hero, actor, relic, power, or quote..."
+                    class="w-full bg-transparent text-white placeholder-zinc-500 font-sans text-base focus:outline-none"
+                    oninput="handleSearch(this.value)">
+                <button onclick="toggleSearchModal(false)"
+                    class="text-xs font-mono px-2 py-1 rounded bg-white/10 text-zinc-400 hover:text-white">ESC</button>
             </div>
 
-            <!-- Search Results Container -->
             <div id="searchResults" class="mt-4 max-h-[60vh] overflow-y-auto space-y-2 no-scrollbar">
                 <!-- Dynamically populated -->
             </div>
         </div>
     </div>
 
-    <!-- ==========================================
-         iOS BOTTOM SHEET MODAL: DEEP DOSSIER
-         ========================================== -->
-    <div id="iosSheetBackdrop" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 closed transition-opacity duration-300" onclick="closeDeepSheet()"></div>
-    <div id="iosSheet" class="fixed inset-x-0 bottom-0 z-50 max-w-2xl mx-auto ios-glass rounded-t-[2.5rem] p-6 sm:p-8 max-h-[85vh] overflow-y-auto closed shadow-[0_-20px_50px_rgba(0,0,0,0.8)] border-t border-white/20">
-        <!-- iOS Grab Handle -->
-        <div class="w-12 h-1.5 bg-white/30 rounded-full mx-auto mb-6 cursor-grab active:cursor-grabbing" onclick="closeDeepSheet()"></div>
+    <!-- BOTTOM SHEET: DEEP DOSSIER -->
+    <div id="iosSheetBackdrop"
+        class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 closed transition-opacity duration-300"
+        onclick="closeDeepSheet()"></div>
+    <div id="iosSheet"
+        class="fixed inset-x-0 bottom-0 z-50 max-w-2xl mx-auto ios-glass rounded-t-[2.5rem] p-6 sm:p-8 max-h-[85vh] overflow-y-auto closed shadow-[0_-20px_50px_rgba(0,0,0,0.8)] border-t border-white/20">
+        <div class="w-12 h-1.5 bg-white/30 rounded-full mx-auto mb-6 cursor-grab active:cursor-grabbing"
+            onclick="closeDeepSheet()"></div>
 
-        <!-- Sheet Header -->
         <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
             <div>
-                <span id="sheetClass" class="font-mono text-xs tracking-widest uppercase text-zinc-400">Classified File</span>
+                <span id="sheetClass" class="font-mono text-xs tracking-widest uppercase text-zinc-400">Classified
+                    File</span>
                 <h3 id="sheetTitle" class="font-serif text-3xl sm:text-4xl font-semibold text-white">Iron Man</h3>
                 <p id="sheetRealName" class="font-mono text-xs text-zinc-400 tracking-wider">Anthony Edward Stark</p>
             </div>
-            <button onclick="closeDeepSheet()" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-zinc-400 hover:text-white">✕</button>
+            <button onclick="closeDeepSheet()"
+                class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-zinc-400 hover:text-white transition-colors">✕</button>
         </div>
 
-        <!-- Sheet Body -->
         <div class="mt-6 space-y-6 text-sm text-zinc-300">
             <div>
                 <h4 class="font-mono text-xs uppercase tracking-wider text-white mb-2 flex items-center gap-2">
                     <span class="w-2 h-2 rounded-full" style="background-color: var(--accent);"></span>
-                    Psychological & Tactical Assessment
+                    Tactical Assessment & Endgame Role
                 </h4>
                 <p id="sheetTacticalAnalysis" class="leading-relaxed font-light text-zinc-300"></p>
             </div>
 
             <div class="grid grid-cols-2 gap-4">
                 <div class="ios-glass p-4 rounded-2xl">
-                    <span class="font-mono text-[10px] text-zinc-400 uppercase tracking-wider block">First Appearance</span>
-                    <span id="sheetAppearance" class="font-mono text-xs text-white font-medium">Tales of Suspense #39</span>
+                    <span class="font-mono text-[10px] text-zinc-400 uppercase tracking-wider block">First
+                        Appearance</span>
+                    <span id="sheetAppearance" class="font-mono text-xs text-white font-medium">Tales of Suspense
+                        #39</span>
                 </div>
                 <div class="ios-glass p-4 rounded-2xl">
-                    <span class="font-mono text-[10px] text-zinc-400 uppercase tracking-wider block">Combat Classification</span>
-                    <span id="sheetClearance" class="font-mono text-xs text-white font-medium">Alpha-Omega Vanguard</span>
+                    <span class="font-mono text-[10px] text-zinc-400 uppercase tracking-wider block">Clearance /
+                        Status</span>
+                    <span id="sheetClearance" class="font-mono text-xs text-white font-medium">Alpha Vanguard</span>
                 </div>
             </div>
 
             <div>
-                <h4 class="font-mono text-xs uppercase tracking-wider text-white mb-3">Key Mission Logs</h4>
+                <h4 class="font-mono text-xs uppercase tracking-wider text-white mb-3">Classified Endgame Mission Logs
+                </h4>
                 <div id="sheetMissionLogs" class="space-y-2"></div>
             </div>
         </div>
     </div>
 
-    <!-- SCRIPT APPLICATION LOGIC -->
+    <!-- APPLICATION JAVASCRIPT -->
     <script>
         /**
-         * MARVEL HEROES ROSTER
-         * High quality portraits with fallback mechanism.
+         * EXHAUSTIVE AVENGERS: ENDGAME ROSTER
          */
         const HEROES = [
             {
@@ -599,23 +715,23 @@
                 origin: 'Malibu, Earth-616',
                 heroClass: 'Genius Architect',
                 affiliation: 'Avengers',
-                filterGroup: 'Avengers',
+                filterGroup: 'TimeHeist',
                 accent: '#f43f5e',
                 accentRgb: '244, 63, 94',
                 image: 'https://images.unsplash.com/photo-1635863138275-d9b33299680b?auto=format&fit=crop&w=1000&q=85',
-                photoCaption: 'Mark LXXXV Cybernetic Nanotech Armor',
-                quote: '“Genius, billionaire, playboy, philanthropist.”',
-                bio: 'Clad in a self-engineered cybernetic suit powered by a miniaturized Arc Reactor, Tony Stark defends humanity with unmatched technological foresight and supersonic aerial precision.',
-                tacticalAnalysis: 'Exhibits hyper-cognitive engineering improvisation. Operates at near-zero latency with integrated F.R.I.D.A.Y. artificial intelligence. Primary vulnerability remains reckless altruism in existential scenarios.',
+                photoCaption: 'Mark LXXXV Nano-Gauntlet Configuration',
+                quote: '“And I... am... Iron Man.”',
+                bio: 'Solves the temporal GPS equation for the Quantum Time Heist, designs the Nano Gauntlet, and makes the supreme sacrifice on the Earth compound grounds to erase Thanos and his armada.',
+                tacticalAnalysis: 'Possesses peerless improvisation under absolute stress. Channeling the energy of all six Infinity Stones directly through his Mark LXXXV nanotech proved lethal, but wiped out the 2014 invasion force in a single pulse.',
                 appearance: 'Tales of Suspense #39 (1963)',
-                clearance: 'Level 10 Global Defense Architect',
+                clearance: 'Alpha Prime / Fallen Hero',
                 missions: [
-                    'Battle of New York: Intercepted Chitauri thermonuclear projectile into wormhole rift.',
-                    'Sokovia Protocol: Developed orbital Veronica deployment for automated perimeter control.',
-                    'Earth-616 Climax: Assembled the Nanotech Gauntlet to execute unilateral cosmic restoration.'
+                    'Discovered inverse Möbius strip navigation geometry to stabilize temporal travel.',
+                    'Executed 1970 Camp Lehigh temporal infiltration to retrieve Space Stone and Pym Particles.',
+                    'Wielded the Nano Gauntlet at the Battle of Earth, sealing total multiversal defense.'
                 ],
-                stats: { strength: 85, intelligence: 100, speed: 88, combat: 82 },
-                abilities: ['Mark LXXXV Nanotech', 'Arc Reactor Core', 'Repulsor Arrays', 'F.R.I.D.A.Y. Cybernetics'],
+                stats: { strength: 86, intelligence: 100, speed: 89, combat: 85 },
+                abilities: ['Mark LXXXV Nanotech', 'Temporal GPS', 'Nano Gauntlet', 'Repulsor Cannons'],
                 emblem: `<svg viewBox="0 0 100 100" class="w-full h-full fill-none stroke-current" stroke-width="2.5"><polygon points="50,10 90,32 78,88 50,96 22,88 10,32"/><circle cx="50" cy="50" r="14" fill="currentColor" fill-opacity="0.2"/><circle cx="50" cy="50" r="4" fill="#ffffff"/></svg>`
             },
             {
@@ -624,113 +740,329 @@
                 alias: 'Captain America',
                 realName: 'Steven Grant Rogers',
                 origin: 'Brooklyn, New York',
-                heroClass: 'Super Soldier',
+                heroClass: 'Super Soldier Vanguard',
                 affiliation: 'Avengers',
-                filterGroup: 'Avengers',
+                filterGroup: 'TimeHeist',
                 accent: '#38bdf8',
                 accentRgb: '56, 189, 248',
                 image: 'https://images.unsplash.com/photo-1624213111452-35e8d3d5cc18?auto=format&fit=crop&w=1000&q=85',
-                photoCaption: 'Proto-Adamantium Vibranium Disc',
-                quote: '“I can do this all day.”',
-                bio: 'Enhanced to the pinnacle of human potential by the Super Soldier Serum, Steve Rogers leads with unwavering moral clarity, supreme battlefield tactical command, and an indestructible shield.',
-                tacticalAnalysis: 'Pinnacle human physiology with superhuman lactic acid tolerance and reflex response. Unquestioned moral authority capable of rallying fractured operatives against planetary odds.',
+                photoCaption: 'Wielding Mjolnir & Vibranium Disc',
+                quote: '“Avengers... Assemble.”',
+                bio: 'Leads the broken survivors through grief, spearheads the 2012 New York retrieval, proves worthy to lift Mjolnir against Thanos, and rallies every cosmic army at the ruins of the compound.',
+                tacticalAnalysis: 'Unsurpassed field command. Proving worthy to summon lightning via Mjolnir elevated his combat capabilities to god-tier, holding off Thanos in single combat until reinforcements arrived.',
                 appearance: 'Captain America Comics #1 (1941)',
-                clearance: 'Supreme Tactical Vanguard Commander',
+                clearance: 'Supreme Tactical Vanguard',
                 missions: [
-                    'Project Rebirth: Neutralized Hydra infiltration across WWII European theater.',
-                    'Triskelion Purge: Exposed covert Insight algorithm within sovereign intelligence.',
-                    'Wakandan Front: Held vanguard perimeter against Black Order vanguard armada.'
+                    'Led 2012 Stark Tower extraction; bypassed STRIKE unit using psychological infiltration.',
+                    'Fought Thanos in solo vanguard duel utilizing hybrid shield-Mjolnir combos.',
+                    'Safely restored all six Infinity Stones and Mjolnir across the sacred timeline.'
                 ],
-                stats: { strength: 78, intelligence: 76, speed: 74, combat: 100 },
-                abilities: ['Vibranium Shield', 'Peak Conditioning', 'Strategic Acumen', 'Accelerated Cellular Repair'],
+                stats: { strength: 85, intelligence: 82, speed: 78, combat: 100 },
+                abilities: ['Mjolnir Lightning Channeling', 'Vibranium Shield Mastery', 'Super Soldier Serum', 'Tactical Command'],
                 emblem: `<svg viewBox="0 0 100 100" class="w-full h-full fill-none stroke-current" stroke-width="2"><circle cx="50" cy="50" r="42"/><circle cx="50" cy="50" r="24"/><polygon points="50,30 55,43 69,43 58,52 62,65 50,57 38,65 42,52 31,43 45,43" fill="#ffffff"/></svg>`
             },
             {
                 id: 'thor',
                 num: '03',
                 alias: 'Thor Odinson',
-                realName: 'Thor Odinson of Asgard',
-                origin: 'Asgard Realm',
+                realName: 'Thor Odinson',
+                origin: 'New Asgard, Tønsberg',
                 heroClass: 'God of Thunder',
-                affiliation: 'Nine Realms',
-                filterGroup: 'Cosmic',
+                affiliation: 'Avengers / Asgard',
+                filterGroup: 'TimeHeist',
                 accent: '#60a5fa',
                 accentRgb: '96, 165, 250',
                 image: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=1000&q=85',
-                photoCaption: 'Atmospheric Electrokinesis Array',
-                quote: '“I choose to run towards my problems, and not away from them.”',
-                bio: 'Crown Prince of Asgard and master of cataclysmic storms, Thor commands cosmic thunder and the Bifrost Bridge using the dwarven-forged cosmic relics Mjolnir and Stormbreaker.',
-                tacticalAnalysis: 'Physiology withstands stellar radiation and atmospheric atmospheric reentry. Channels pure electromagnetic plasma across continental areas without weapon conduits.',
+                photoCaption: 'Dual-Wielding Stormbreaker & Mjolnir',
+                quote: '“I knew it!”',
+                bio: 'Overcomes devastating depression and PTSD with encouragement from his mother Frigga in 2013 Asgard, dual-wielding Stormbreaker and Mjolnir into the climactic collision against Thanos.',
+                tacticalAnalysis: 'Can withstand massive kinetic energy and cosmic lightning. Capable of cleaving celestial armada ships with Stormbreaker while simultaneously conjuring hurricane-force squalls.',
                 appearance: 'Journey into Mystery #83 (1962)',
-                clearance: 'Cosmic Sovereign Deity Entity',
+                clearance: 'Asgardian King / Realm Protector',
                 missions: [
-                    'Jotunheim Excursion: Quelled Frost Giant insurrection via storm manipulation.',
-                    'Nidavellir Relight: Harnessed dying neutron star core to forge god-killing weapon.',
-                    'Wakandan Orbital Arrival: Turned tide of planetary siege single-handedly.'
+                    'Decapitated 2018 Thanos on the Garden planet following discovery of the Stones destruction.',
+                    'Retrieved the Aether (Reality Stone) from 2013 Asgard and reclaimed Mjolnir.',
+                    'Dual-wielded divine dwarven armaments in the frontline clash against Thanos.'
                 ],
-                stats: { strength: 100, intelligence: 72, speed: 92, combat: 95 },
-                abilities: ['Stormbreaker Axe', 'Electrokinesis', 'Bifrost Summoning', 'Asgardian Physiology'],
+                stats: { strength: 100, intelligence: 75, speed: 92, combat: 96 },
+                abilities: ['Dual Relic Mastery', 'Electrokinesis Storms', 'Bifrost Bifurcation', 'Godly Durability'],
                 emblem: `<svg viewBox="0 0 100 100" class="w-full h-full fill-none stroke-current" stroke-width="2"><rect x="25" y="24" width="50" height="28" rx="4" fill="currentColor" fill-opacity="0.15"/><line x1="50" y1="52" x2="50" y2="86" stroke-width="4"/><path d="M50 28 L42 40 L52 40 L46 48 L58 36 L48 36 Z" fill="#ffffff"/></svg>`
             },
             {
                 id: 'black-widow',
                 num: '04',
                 alias: 'Black Widow',
-                realName: 'Natalia Alianovna Romanova',
-                origin: 'Stalingrad / Red Room',
-                heroClass: 'Covert Operative',
-                affiliation: 'S.H.I.E.L.D.',
-                filterGroup: 'Wakanda',
+                realName: 'Natasha Romanoff',
+                origin: 'Red Room / Avengers HQ',
+                heroClass: 'Intelligence Lead',
+                affiliation: 'Avengers',
+                filterGroup: 'TimeHeist',
                 accent: '#fb7185',
                 accentRgb: '251, 113, 133',
                 image: 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1000&q=85',
-                photoCaption: 'Widow’s Bite Electroshock Gauntlets',
-                quote: '“At some point we all have to choose between what the world wants you to be, and who you are.”',
-                bio: 'Honed through ruthless espionage regimens, Natasha Romanoff pairs master martial discipline with psychological warfare, electroshock gauntlets, and razor-sharp intellect.',
-                tacticalAnalysis: 'Master interrogator and stealth tactician. Proficient in over 14 global hand-to-hand combat systems and covert electronic penetration.',
+                photoCaption: 'Vormir Threshold Assessment',
+                quote: '“Whatever it takes.”',
+                bio: 'Serves as central tactical commander keeping global and cosmic order during the five-year Blip. Journeyed with Clint Barton to Vormir and willingly sacrificed her life to secure the Soul Stone.',
+                tacticalAnalysis: 'Unsurpassed devotion to her team. Flawless espionage instincts and elite martial ability. Her ultimate sacrifice fulfilled the Soul Stone requirement without which the universe could never be saved.',
                 appearance: 'Tales of Suspense #52 (1964)',
-                clearance: 'Redacted Level Alpha Infiltrator',
+                clearance: 'Director of Global Response / Fallen',
                 missions: [
-                    'Stark Industries Infiltration: Neutralized Hammer Industries automation ring.',
-                    'Lagos Extraction: Neutralized biological chemical theft in civilian center.',
-                    'Vormir Threshold: Sacrificed physical existence to secure Soul Relic.'
+                    'Maintained global emergency operations linking Okoye, Danvers, Rocket, and Rhodes.',
+                    'Tracked down Clint Barton in Tokyo to bring him home for the Time Heist.',
+                    'Sacrificed self on Vormir to secure the Soul Stone for the Nano Gauntlet.'
                 ],
-                stats: { strength: 52, intelligence: 88, speed: 74, combat: 98 },
-                abilities: ['Widow’s Bite Gauntlets', 'Acrobatic Combat', 'Espionage Infiltration', 'Polyglot Intel'],
+                stats: { strength: 52, intelligence: 92, speed: 76, combat: 98 },
+                abilities: ['Espionage Mastermind', 'Acrobatic Close Quarters', 'Widow’s Bite', 'Unshakable Resolve'],
                 emblem: `<svg viewBox="0 0 100 100" class="w-full h-full fill-none stroke-current" stroke-width="2.5"><polygon points="30,22 70,22 50,50" fill="currentColor" fill-opacity="0.3"/><polygon points="30,78 70,78 50,50" fill="currentColor" fill-opacity="0.3"/><circle cx="50" cy="50" r="3.5" fill="#ffffff"/></svg>`
             },
             {
-                id: 'hulk',
+                id: 'smart-hulk',
                 num: '05',
-                alias: 'The Hulk',
-                realName: 'Dr. Robert Bruce Banner',
+                alias: 'Smart Hulk',
+                realName: 'Dr. Bruce Banner',
                 origin: 'Dayton, Ohio',
                 heroClass: 'Gamma Colossus',
                 affiliation: 'Avengers',
-                filterGroup: 'Avengers',
+                filterGroup: 'TimeHeist',
                 accent: '#34d399',
                 accentRgb: '52, 211, 153',
                 image: 'https://images.unsplash.com/photo-1518709766631-a6a7f45921c3?auto=format&fit=crop&w=1000&q=85',
-                photoCaption: 'Controlled Gamma Radiation Core',
-                quote: '“That’s my secret, Captain: I’m always angry.”',
-                bio: 'Uniting seven doctorates in nuclear physics with near-limitless gamma-driven kinetic power, Bruce Banner embodies both sublime intellect and an indestructible force of nature.',
-                tacticalAnalysis: 'Strength output scales proportionally with adrenal stress. Tissue heals from cellular annihilation within seconds. Cellular structure acts as infinite gamma battery.',
+                photoCaption: 'Nano-Gauntlet Quantum Blip Initiator',
+                quote: '“I was made for this. The radiation’s mostly gamma.”',
+                bio: 'Merged brains and brawn in the gamma lab during the five-year gap. Personally executes the snap that resurrects half of all life across the cosmos, then holds up the collapsed compound to save his allies.',
+                tacticalAnalysis: 'Combines Banner’s seven PhDs with the invulnerable kinetic framework of the Hulk. His unique physiology allowed him to absorb the catastrophic multi-gigaton gamma surge of the Infinity Stones.',
                 appearance: 'The Incredible Hulk #1 (1962)',
-                clearance: 'Gamma Level Omega Entity',
+                clearance: 'Gamma Science Director',
                 missions: [
-                    'Harlem Incident: Neutralized rogue Abomination mutagenic mutant.',
-                    'Sakaar Gladiatorial Ring: Undefeated champion across intergalactic arenas.',
-                    'Quantum Snap Restoration: Survived total gamma surge to reconstitute trillions of lives.'
+                    'Built the Quantum Tunnel apparatus with Stark and Lang.',
+                    'Secured Time Stone from the Ancient One in 2012 Greenwich Village.',
+                    'Executed the Blip snap, resurrecting billions of casualties across the universe.'
                 ],
-                stats: { strength: 100, intelligence: 96, speed: 78, combat: 86 },
-                abilities: ['Infinite Kinetic Scaling', 'Hyper Cellular Regen', 'Nuclear Physics', 'Seismic Shockwave'],
+                stats: { strength: 99, intelligence: 97, speed: 74, combat: 85 },
+                abilities: ['Gamma Snap Channeling', 'Superhuman Durability', 'Quantum Engineering', 'Structural Feats'],
                 emblem: `<svg viewBox="0 0 100 100" class="w-full h-full fill-none stroke-current" stroke-width="2"><circle cx="50" cy="50" r="42"/><circle cx="50" cy="50" r="8" fill="#ffffff"/><path d="M50 50 L35 20 A38 38 0 0 1 65 20 Z" fill="currentColor" fill-opacity="0.3"/><path d="M50 50 L85 55 A38 38 0 0 1 68 82 Z" fill="currentColor" fill-opacity="0.3"/><path d="M50 50 L32 82 A38 38 0 0 1 15 55 Z" fill="currentColor" fill-opacity="0.3"/></svg>`
             },
             {
-                id: 'spider-man',
+                id: 'hawkeye',
                 num: '06',
+                alias: 'Hawkeye / Ronin',
+                realName: 'Clint Barton',
+                origin: 'Waverly, Iowa',
+                heroClass: 'Master Marksman',
+                affiliation: 'Avengers',
+                filterGroup: 'TimeHeist',
+                accent: '#a855f7',
+                accentRgb: '168, 85, 247',
+                image: 'https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=1000&q=85',
+                photoCaption: 'Compound Gauntlet Courier',
+                quote: '“Don’t give me hope.”',
+                bio: 'After losing his family to the snap, he embarked on a ruthless global vendetta as Ronin. Brought back by Natasha, he conducts the first quantum test, obtains the Soul Stone, and safeguards the Gauntlet underground.',
+                tacticalAnalysis: 'Infallible ballistic precision paired with lethal Japanese sword arts. Safely escorted the loaded Nano Gauntlet through the Outrider swarms in the ruins of the Avengers Compound.',
+                appearance: 'Tales of Suspense #57 (1964)',
+                clearance: 'Special Vanguard Sniper',
+                missions: [
+                    'Volunteered as the initial temporal test pilot to test the Quantum Tunnel.',
+                    'Endured the harrowing sacrifice on Vormir to return with the Soul Stone.',
+                    'Defended the Nano Gauntlet single-handedly underground against Outriders.'
+                ],
+                stats: { strength: 58, intelligence: 82, speed: 78, combat: 97 },
+                abilities: ['Trick Arrow Arsenal', 'Ronin Katana Mastery', 'Pinpoint Ballistics', 'Urban Evasion'],
+                emblem: `<svg viewBox="0 0 100 100" class="w-full h-full fill-none stroke-current" stroke-width="2.5"><circle cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="24"/><line x1="10" y1="50" x2="90" y2="50"/><line x1="50" y1="10" x2="50" y2="90"/></svg>`
+            },
+            {
+                id: 'ant-man',
+                num: '07',
+                alias: 'Ant-Man',
+                realName: 'Scott Lang',
+                origin: 'San Francisco, California',
+                heroClass: 'Quantum Pioneer',
+                affiliation: 'Avengers',
+                filterGroup: 'TimeHeist',
+                accent: '#ea580c',
+                accentRgb: '234, 88, 12',
+                image: 'https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=1000&q=85',
+                photoCaption: 'Giant-Man Transmutation',
+                quote: '“Time travel! What... did somebody pee my pants?”',
+                bio: 'Escapes the Quantum Realm after five years (feeling only five hours), bringing the critical insight of temporal navigation to Steve and Tony that makes the entire reversal mission possible.',
+                tacticalAnalysis: 'Pym Particle regulation allows instantaneous size shifts between sub-atomic scales and 65-foot giant mass. Knocked out a Chitauri Leviathan with a single punch in the compound clash.',
+                appearance: 'Marvel Premiere #47 (1979)',
+                clearance: 'Quantum Spec-Ops Architect',
+                missions: [
+                    'Traversed the quantum micro-realm to propose the Time Heist strategy.',
+                    'Shrank inside Tony Stark’s 2012 Arc Reactor to induce mild cardiac arrhythmia.',
+                    'Transformed into Giant-Man to smash Leviathans and transport the van quantum portal.'
+                ],
+                stats: { strength: 90, intelligence: 80, speed: 75, combat: 82 },
+                abilities: ['Pym Particle Manipulation', 'Giant-Man Transformation', 'Quantum Transit', 'Insectoid Telepathy'],
+                emblem: `<svg viewBox="0 0 100 100" class="w-full h-full fill-none stroke-current" stroke-width="2.5"><rect x="35" y="20" width="30" height="60" rx="8"/><circle cx="50" cy="35" r="6" fill="#ffffff"/><line x1="30" y1="15" x2="40" y2="25"/><line x1="70" y1="15" x2="60" y2="25"/></svg>`
+            },
+            {
+                id: 'war-machine',
+                num: '08',
+                alias: 'War Machine',
+                realName: 'Col. James Rhodes',
+                origin: 'Philadelphia, PA',
+                heroClass: 'Heavy Armored Aviator',
+                affiliation: 'Avengers / US Air Force',
+                filterGroup: 'TimeHeist',
+                accent: '#94a3b8',
+                accentRgb: '148, 163, 184',
+                image: 'https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=1000&q=85',
+                photoCaption: 'Mark VII Heavy Heavy Ordinance Rig',
+                quote: '“What’s up, regular-sized man?”',
+                bio: 'Serves as an indispensable frontline anchor. Travels with Nebula to 2014 Morag to retrieve the Power Stone before Peter Quill, then battles in heavy artillery armor in the final confrontation.',
+                tacticalAnalysis: 'Operates high-density ballistic cannons, micro-missile silos, and sonic repulsors. High-altitude battlefield containment and thermal target painting.',
+                appearance: 'Iron Man #118 (1979)',
+                clearance: 'Air Force Liaison / Senior Avenger',
+                missions: [
+                    'Led cosmic recon sorties during the five-year Blip.',
+                    'Successfully retrieved the Power Stone orb on 2014 Morag with Nebula.',
+                    'Deployed the heavy-payload armor to support Rocket and Bruce from compound rubble.'
+                ],
+                stats: { strength: 84, intelligence: 82, speed: 85, combat: 89 },
+                abilities: ['Micro-Missile Silos', 'Gatling Cannons', 'Stark Exoskeleton', 'Air Force Tactics'],
+                emblem: `<svg viewBox="0 0 100 100" class="w-full h-full fill-none stroke-current" stroke-width="2.5"><rect x="25" y="30" width="50" height="45" rx="6"/><circle cx="50" cy="50" r="10" fill="#ffffff"/><line x1="50" y1="12" x2="50" y2="25" stroke-width="4"/></svg>`
+            },
+            {
+                id: 'nebula',
+                num: '09',
+                alias: 'Nebula',
+                realName: 'Nebula of Luphomoid',
+                origin: 'Sanctuary II / Luphomoid',
+                heroClass: 'Cybernetic Assassin',
+                affiliation: 'Guardians / Avengers',
+                filterGroup: 'TimeHeist',
+                accent: '#06b6d4',
+                accentRgb: '6, 182, 212',
+                image: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1000&q=85',
+                photoCaption: 'Temporal Network Interfacing',
+                quote: '“I wasn’t always like this.”',
+                bio: 'Stranded on the Benatar with Tony Stark before their rescue, she serves as a loyal Avenger for five years. Guided Rhodey to the Power Stone on Morag, then killed her past 2014 self to save Gamora.',
+                tacticalAnalysis: 'Extensive cybernetic enhancements by Thanos include holographic memory recall, accelerated synthetic healing, and mechanical strength, making her immune to typical biological shock.',
+                appearance: 'The Avengers #257 (1985)',
+                clearance: 'Reformed Operative / Guardian',
+                missions: [
+                    'Kept Tony Stark alive in deep space through mechanical ingenuity.',
+                    'Retrieved the Power Stone from the temple vault on 2014 Morag.',
+                    'Convinced 2014 Gamora to turn against Thanos and executed her past self.'
+                ],
+                stats: { strength: 83, intelligence: 85, speed: 80, combat: 93 },
+                abilities: ['Cybernetic Synapses', 'Electroshock Batons', 'Memory Projection', 'Combat Martial Arts'],
+                emblem: `<svg viewBox="0 0 100 100" class="w-full h-full fill-none stroke-current" stroke-width="2"><circle cx="50" cy="50" r="38"/><path d="M50 12 L50 88 M25 30 L75 70 M25 70 L75 30"/></svg>`
+            },
+            {
+                id: 'rocket',
+                num: '10',
+                alias: 'Rocket Raccoon',
+                realName: 'Subject 89P13',
+                origin: 'Halfworld',
+                heroClass: 'Galactic Engineer',
+                affiliation: 'Guardians / Avengers',
+                filterGroup: 'TimeHeist',
+                accent: '#d97706',
+                accentRgb: '217, 119, 6',
+                image: 'https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?auto=format&fit=crop&w=1000&q=85',
+                photoCaption: 'Nano Gauntlet Weaponry Config',
+                quote: '“Ain’t no thing like me, except me.”',
+                bio: 'The sole remaining Guardian alongside Nebula. Stood with Thor on 2013 Asgard to extract the Reality Stone, engineered the Nano Gauntlet alongside Stark and Banner, and defended the team in the final battle.',
+                tacticalAnalysis: 'Intellect for heavy ordnance and temporal electronics matches Stark’s. Can assemble antimatter detonators and plasma rifles out of scraps in minutes.',
+                appearance: 'Marvel Preview #7 (1976)',
+                clearance: 'Master Armorer',
+                missions: [
+                    'Monitored planetary quakes and cosmic movements with Captain Marvel.',
+                    'Extracted the Aether from Jane Foster in 2013 Asgard while guiding Thor.',
+                    'Constructed the Nano Gauntlet housing to handle all six Infinity Stones.'
+                ],
+                stats: { strength: 42, intelligence: 98, speed: 84, combat: 88 },
+                abilities: ['Exotic Weaponry Fabrication', 'Tactical Demolitions', 'Starship Piloting', 'Cybernetic Keen Senses'],
+                emblem: `<svg viewBox="0 0 100 100" class="w-full h-full fill-none stroke-current" stroke-width="2.5"><circle cx="50" cy="50" r="35"/><circle cx="40" cy="42" r="4" fill="#ffffff"/><circle cx="60" cy="42" r="4" fill="#ffffff"/><polygon points="50,52 46,60 54,60" fill="#ffffff"/></svg>`
+            },
+            {
+                id: 'captain-marvel',
+                num: '11',
+                alias: 'Captain Marvel',
+                realName: 'Carol Danvers',
+                origin: 'Boston / Hala (Starforce)',
+                heroClass: 'Cosmic Binary Vanguard',
+                affiliation: 'Cosmic Protector',
+                filterGroup: 'Cosmic',
+                accent: '#eab308',
+                accentRgb: '234, 179, 8',
+                image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=85',
+                photoCaption: 'Sanctuary II Kinetic Interception',
+                quote: '“There are a lot of other planets in the universe, and unfortunately, they didn’t have you guys.”',
+                bio: 'Rescues Tony and Nebula stranded in deep space. Polices thousands of worlds after the snap, arrives at the Battle of Earth to instantly obliterate Thanos’s flagship Sanctuary II, and battles Thanos directly.',
+                tacticalAnalysis: 'Infused with Space Stone photon energy. Flies at lightspeed through vacuum, emits devastating photon blasts, and shrugs off headbutts from Thanos.',
+                appearance: 'Marvel Super-Heroes #12 (1967)',
+                clearance: 'Cosmic Vanguard Alpha',
+                missions: [
+                    'Located the Benatar in deep space and towed it back to Earth.',
+                    'Smashed through the hull of Sanctuary II, destroying Thanos’s dreadnought.',
+                    'Protected the Nano Gauntlet during the relay across the battlefield.'
+                ],
+                stats: { strength: 100, intelligence: 84, speed: 100, combat: 91 },
+                abilities: ['Binary Photon Energy', 'Faster-Than-Light Flight', 'Cosmic Durability', 'Energy Absorption'],
+                emblem: `<svg viewBox="0 0 100 100" class="w-full h-full fill-none stroke-current" stroke-width="2.5"><polygon points="50,15 58,38 82,38 62,52 70,75 50,60 30,75 38,52 18,38 42,38" fill="currentColor" fill-opacity="0.3"/><line x1="10" y1="50" x2="90" y2="50"/></svg>`
+            },
+            {
+                id: 'scarlet-witch',
+                num: '12',
+                alias: 'Scarlet Witch',
+                realName: 'Wanda Maximoff',
+                origin: 'Sokovia',
+                heroClass: 'Chaos Psionic',
+                affiliation: 'Avengers',
+                filterGroup: 'Cosmic',
+                accent: '#e11d48',
+                accentRgb: '225, 29, 72',
+                image: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=1000&q=85',
+                photoCaption: 'Chaos Psionic Levitation',
+                quote: '“You took everything from me.”',
+                bio: 'Reconstituted by the Blip, Wanda enters the battlefield fueled by grief over Vision. She confronts Thanos alone, crushes his double-bladed sword, strips his armor, and forces him to rain fire on his own troops.',
+                tacticalAnalysis: 'Reality-warping telekinesis and psionic projection. Nearly ripped the Mad Titan apart in single combat, demonstrating raw mystic power unmatched by any mortal.',
+                appearance: 'The X-Men #4 (1964)',
+                clearance: 'Omega Level Threat / Vanguard',
+                missions: [
+                    'Restored from the Decimation via Bruce Banner’s snap.',
+                    'Shattered Thanos’s uru blade with pure telekinetic psionics.',
+                    'Forced Thanos to order orbital cannon fire on his own army to survive her assault.'
+                ],
+                stats: { strength: 80, intelligence: 88, speed: 85, combat: 95 },
+                abilities: ['Chaos Magic', 'Telekinesis & Flight', 'Psionic Energy Blasts', 'Mind Warping'],
+                emblem: `<svg viewBox="0 0 100 100" class="w-full h-full fill-none stroke-current" stroke-width="2.5"><path d="M20 40 Q50 15 80 40 Q80 80 50 90 Q20 80 20 40 Z" fill="currentColor" fill-opacity="0.2"/><path d="M35 35 Q50 20 65 35"/></svg>`
+            },
+            {
+                id: 'black-panther',
+                num: '13',
+                alias: 'Black Panther',
+                realName: 'King T’Challa',
+                origin: 'Wakanda',
+                heroClass: 'Vibranium Sovereign',
+                affiliation: 'Wakanda / Avengers',
+                filterGroup: 'Wakanda',
+                accent: '#c084fc',
+                accentRgb: '192, 132, 252',
+                image: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=1000&q=85',
+                photoCaption: 'First Vanguard Through Portals',
+                quote: '“Yibambe!”',
+                bio: 'The first hero to step through the mystic portals opened by Doctor Strange onto the battlefield, leading Shuri, Okoye, and the entire Wakandan Royal Guard to reinforce Captain America.',
+                tacticalAnalysis: 'Kinetic-absorbing Vibranium nanoweave suit redistributes explosive energy into radial blast waves. Royal tactical leadership and Bast martial supremacy.',
+                appearance: 'Fantastic Four #52 (1966)',
+                clearance: 'Sovereign Monarch / Vanguard',
+                missions: [
+                    'Led the Wakandan forces through the portal to stand beside Steve Rogers.',
+                    'Carried the Nano Gauntlet across the battlefield using kinetic sprints.',
+                    'Handed off the Gauntlet to Spider-Man during the frontline surge.'
+                ],
+                stats: { strength: 84, intelligence: 94, speed: 90, combat: 99 },
+                abilities: ['Kinetic Vibranium Habit', 'Heart-Shaped Herb Mastery', 'Anti-Metal Claws', 'Wakandan Army Command'],
+                emblem: `<svg viewBox="0 0 100 100" class="w-full h-full fill-none stroke-current" stroke-width="2.5"><path d="M25 25 L40 40 L60 40 L75 25 L80 60 L50 88 L20 60 Z" fill="currentColor" fill-opacity="0.2"/><polygon points="34,50 44,54 38,58" fill="#ffffff"/><polygon points="66,50 56,54 62,58" fill="#ffffff"/></svg>`
+            },
+            {
+                id: 'spider-man',
+                num: '14',
                 alias: 'Spider-Man',
-                realName: 'Peter Benjamin Parker',
+                realName: 'Peter Parker',
                 origin: 'Queens, New York',
                 heroClass: 'Arachnid Mutate',
                 affiliation: 'Avengers',
@@ -738,74 +1070,128 @@
                 accent: '#ef4444',
                 accentRgb: '239, 68, 68',
                 image: 'https://images.unsplash.com/photo-1604200213928-ba3cf4fc8436?auto=format&fit=crop&w=1000&q=85',
-                photoCaption: 'High-Tensile Synthetic Web Array',
-                quote: '“With great power comes great responsibility.”',
-                bio: 'Gifted with precognitive Spider-Sense, proportional arachnid agility, and synthetic web-slinging tech, Peter Parker guards the streets of New York and the cosmos with heroic heart.',
-                tacticalAnalysis: 'Precognitive danger sense operates microseconds before physical kinetic contact occurs. Tensile strength of custom web fluid exceeds structural titanium cables.',
+                photoCaption: 'Iron Spider Instant Kill Protocol',
+                quote: '“I got this! I got this... okay, I don’t got this!”',
+                bio: 'Transported through the portal from Titan by Doctor Strange, he is reunited in a tearful embrace with Tony Stark, takes the Gauntlet into Instant Kill mode, and stands at Tony’s side at the end.',
+                tacticalAnalysis: 'Enhanced by Stark’s Iron Spider nanotech with waldoes and Instant Kill tracking. Pre-cognitive Spider-Sense alerts him to bombardment shells and Outrider flanking.',
                 appearance: 'Amazing Fantasy #15 (1962)',
-                clearance: 'Urban & Cosmic Protection Operative',
+                clearance: 'Urban / Cosmic Operative',
                 missions: [
-                    'Ferry Structural Salvage: Prevented catastrophic bi-section of Staten Island Ferry.',
-                    'Titan Orbital Skirmish: Intercepted extraterrestrial warlord using dimensional portal hops.',
-                    'Liberty Island Nexus: Cured multi-dimensional anomalous villains in singular campaign.'
+                    'Exited the Titan portal and successfully caught the airborne Nano Gauntlet.',
+                    'Activated Instant Kill mode to defend the stones against swarming Outriders.',
+                    'Protected the Gauntlet until rescued by the Valkyrie and Captain Marvel.'
                 ],
-                stats: { strength: 82, intelligence: 92, speed: 96, combat: 85 },
-                abilities: ['Spider-Sense Telepathy', 'Synthetic Web Fluid', 'Wall-Crawling Adhesion', 'Aerobatic Agility'],
+                stats: { strength: 82, intelligence: 93, speed: 96, combat: 86 },
+                abilities: ['Iron Spider Waldoes', 'Instant Kill Mode', 'Precognitive Spider-Sense', 'Synthetic Web Lines'],
                 emblem: `<svg viewBox="0 0 100 100" class="w-full h-full fill-none stroke-current" stroke-width="2"><ellipse cx="50" cy="55" rx="12" ry="18" fill="currentColor" fill-opacity="0.3"/><circle cx="50" cy="34" r="6" fill="#ffffff"/><path d="M42 45 L20 28 M58 45 L80 28 M40 56 L15 52 M60 56 L85 52 M42 66 L22 80 M58 66 L78 80"/></svg>`
             },
             {
                 id: 'doctor-strange',
-                num: '07',
+                num: '15',
                 alias: 'Doctor Strange',
-                realName: 'Stephen Vincent Strange',
+                realName: 'Stephen Strange',
                 origin: 'New York Sanctum',
                 heroClass: 'Sorcerer Supreme',
-                affiliation: 'Mystic Arts',
+                affiliation: 'Masters of the Mystic Arts',
                 filterGroup: 'Cosmic',
                 accent: '#fbbf24',
                 accentRgb: '251, 191, 36',
-                image: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1000&q=85',
-                photoCaption: 'Eldritch Tao Mandala Portal',
-                quote: '“We never lose our demons, Mordo. We only learn to live above them.”',
-                bio: 'Master of the Mystic Arts and guardian of the Sanctum Sanctorum, Stephen Strange bends space, dimensions, and Eldritch energy to shield our reality from cosmic horrors.',
-                tacticalAnalysis: 'Command over mirror dimensions isolates collateral fallout completely. Capable of scanning multi-million future timelines simultaneously.',
+                image: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1000&q=85',
+                photoCaption: 'The 1 in 14,000,605 Timeline Lock',
+                quote: '“If I tell you what happens, it won’t happen.”',
+                bio: 'Having orchestrated the single victorious future of the 14,000,605 outcomes, he marshals sorcerers across realms to open hundreds of portals, and holds back a massive lake breach at the compound.',
+                tacticalAnalysis: 'Master of Eldritch dimensions. Coordinated the galactic mobilization of Asgardians, Ravagers, and Wakandans simultaneously through multi-planetary spatial gateways.',
                 appearance: 'Strange Tales #110 (1963)',
-                clearance: 'Master of the Mystic Dimensions',
+                clearance: 'Guardian of Reality',
                 missions: [
-                    'Dark Dimension Bargain: Trapped cosmic primordial Dormammu in endless temporal loop.',
-                    'Titan Temporal Probe: Analyzed 14,000,605 future branches to isolate singular victory path.',
-                    'Multiverse Preservation: Contained spatial collapse triggered by corrupted memory spells.'
+                    'Opened dimensional portal arrays linking Titan, Wakanda, Kamar-Taj, and New Asgard.',
+                    'Held back a surging reservoir deluge to save the grounded ground forces.',
+                    'Signaled Tony Stark that the singular opportunity to win had arrived.'
                 ],
-                stats: { strength: 48, intelligence: 98, speed: 82, combat: 89 },
-                abilities: ['Eldritch Mandalas', 'Sling Ring Portals', 'Cloak of Levitation', 'Astral Projection'],
+                stats: { strength: 48, intelligence: 99, speed: 82, combat: 90 },
+                abilities: ['Dimensional Gateways', 'Hydraulic Spell Binding', 'Tao Mandalas', 'Astral Projection'],
                 emblem: `<svg viewBox="0 0 100 100" class="w-full h-full fill-none stroke-current" stroke-width="2"><circle cx="50" cy="50" r="40"/><rect x="28" y="28" width="44" height="44" transform="rotate(45 50 50)"/><circle cx="50" cy="50" r="5" fill="#ffffff"/></svg>`
             },
             {
-                id: 'black-panther',
-                num: '08',
-                alias: 'Black Panther',
-                realName: 'King T’Challa of Wakanda',
-                origin: 'Birnin Zana, Wakanda',
-                heroClass: 'Vibranium Sovereign',
-                affiliation: 'Wakanda',
-                filterGroup: 'Wakanda',
-                accent: '#c084fc',
-                accentRgb: '192, 132, 252',
-                image: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=1000&q=85',
-                photoCaption: 'Kinetic Nanoweave Vibranium Habit',
-                quote: '“In times of crisis, the wise build bridges while the foolish build barriers.”',
-                bio: 'Empowered by the sacred Heart-Shaped Herb and armored in kinetic-absorbing Vibranium nanoweave, King T’Challa guards Wakanda with unmatched wisdom and noble martial mastery.',
-                tacticalAnalysis: 'Vibranium habit absorbs kinetic impacts and re-emits them in omnidirectional shockwaves. Superhuman agility and senses bestowed by Bast goddess.',
-                appearance: 'Fantastic Four #52 (1966)',
-                clearance: 'Sovereign Head of State & Guardian',
+                id: 'falcon',
+                num: '16',
+                alias: 'Falcon',
+                realName: 'Sam Wilson',
+                origin: 'Harlem, New York',
+                heroClass: 'Aerial Tactician',
+                affiliation: 'Avengers',
+                filterGroup: 'Avengers',
+                accent: '#10b981',
+                accentRgb: '16, 185, 129',
+                image: 'https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=1000&q=85',
+                photoCaption: 'EXO-7 Falcon Flight Rig',
+                quote: '“On your left.”',
+                bio: 'The very first voice Steve Rogers hears over the comms after the compound collapse. Leads the air cavalry through the portals, and is personally bequeathed Captain America’s shield by elderly Steve.',
+                tacticalAnalysis: 'EXO-7 jet-powered wings with Vibranium micro-weave and Redwing reconnaissance drone. Superior low-altitude strafing and air-to-air dogfight capabilities.',
+                appearance: 'Captain America #117 (1969)',
+                clearance: 'Designated Shield Successor',
                 missions: [
-                    'Wakandan Throne Reclamation: Defeated usurper in ritual waterfall combat.',
-                    'South Korea Recovery: Intercepted Vibranium cache during high-speed urban transit chase.',
-                    'Battle for Earth: Led Wakandan defense forces against cosmic planetary invader fleet.'
+                    'Re-established radio contact with Steve Rogers: “Cap, it’s Sam. On your left.”',
+                    'Provided aerial strafing cover during the ground charge on the compound.',
+                    'Accepted the mantle and shield of Captain America from Steve Rogers.'
                 ],
-                stats: { strength: 82, intelligence: 94, speed: 90, combat: 98 },
-                abilities: ['Kinetic Vibranium Suit', 'Heart-Shaped Herb', 'Anti-Metal Claws', 'Kimoyo Tech Arrays'],
-                emblem: `<svg viewBox="0 0 100 100" class="w-full h-full fill-none stroke-current" stroke-width="2.5"><path d="M25 25 L40 40 L60 40 L75 25 L80 60 L50 88 L20 60 Z" fill="currentColor" fill-opacity="0.2"/><polygon points="34,50 44,54 38,58" fill="#ffffff"/><polygon points="66,50 56,54 62,58" fill="#ffffff"/></svg>`
+                stats: { strength: 65, intelligence: 82, speed: 92, combat: 90 },
+                abilities: ['EXO-7 Wing Combat', 'Redwing Drones', 'High-G Maneuvers', 'Acrobatic Close Quarters'],
+                emblem: `<svg viewBox="0 0 100 100" class="w-full h-full fill-none stroke-current" stroke-width="2.5"><path d="M10 40 L50 60 L90 40 L70 30 L50 45 L30 30 Z" fill="currentColor" fill-opacity="0.3"/><circle cx="50" cy="55" r="4" fill="#ffffff"/></svg>`
+            },
+            {
+                id: 'valkyrie',
+                num: '17',
+                alias: 'Valkyrie',
+                realName: 'Brunnhilde',
+                origin: 'Asgard',
+                heroClass: 'Asgardian Warrior',
+                affiliation: 'New Asgard',
+                filterGroup: 'Cosmic',
+                accent: '#38bdf8',
+                accentRgb: '56, 189, 248',
+                image: 'https://images.unsplash.com/photo-1542282088-72c9c27ed0cd?auto=format&fit=crop&w=1000&q=85',
+                photoCaption: 'Mounted on Winged Steed Aragorn',
+                quote: '“What, you thought you were the only one who could fly?”',
+                bio: 'Leads the surviving Asgardian people in New Asgard. Rides her winged steed Aragorn into the battle against Thanos’s Leviathans and is crowned King of New Asgard by Thor.',
+                tacticalAnalysis: 'Centuries of elite combat training with Asgardian dragonfang blades. Aerial dominance riding a Pegasus capable of piercing alien dropships.',
+                appearance: 'The Avengers #83 (1970)',
+                clearance: 'Sovereign of New Asgard',
+                missions: [
+                    'Rallied New Asgard forces and entered through the portal on her Pegasus.',
+                    'Skewered a Chitauri Leviathan in mid-air with her Dragonfang spear.',
+                    'Appointed sovereign ruler and King of New Asgard by Thor Odinson.'
+                ],
+                stats: { strength: 91, intelligence: 80, speed: 86, combat: 96 },
+                abilities: ['Dragonfang Swordplay', 'Winged Steed Mounted Flight', 'Asgardian Physiology', 'Royal Command'],
+                emblem: `<svg viewBox="0 0 100 100" class="w-full h-full fill-none stroke-current" stroke-width="2"><circle cx="50" cy="50" r="40"/><path d="M25 50 Q50 20 75 50 Q50 80 25 50 Z" fill="currentColor" fill-opacity="0.2"/></svg>`
+            },
+            {
+                id: 'thanos',
+                num: '18',
+                alias: 'Thanos (2014)',
+                realName: 'Thanos of Titan',
+                origin: 'Titan',
+                heroClass: 'Mad Titan Sovereign',
+                affiliation: 'Black Order',
+                filterGroup: 'Cosmic',
+                accent: '#a855f7',
+                accentRgb: '168, 85, 247',
+                image: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=1000&q=85',
+                photoCaption: 'Double-Edged Broadsword Configuration',
+                quote: '“I am... inevitable.”',
+                bio: 'The 2014 temporal variant who intercepts Nebula’s memory files, discovers his future victory and death, and travels through the Quantum Tunnel to reduce Earth to dust to build a grateful universe.',
+                tacticalAnalysis: 'Formidable physical powerhouse. Defeated the Trinity of Iron Man, Thor, and Captain America simultaneously without relying on any Infinity Stones.',
+                appearance: 'The Invincible Iron Man #55 (1973)',
+                clearance: 'Existential Galactic Threat',
+                missions: [
+                    'Decoded Nebula’s cybernetic memory streams to hijack the Quantum Realm coordinates.',
+                    'Bombarded the Avengers Compound into scorched bedrock with Sanctuary II.',
+                    'Fought the combined forces of the restored universe before being erased by Stark’s snap.'
+                ],
+                stats: { strength: 100, intelligence: 95, speed: 82, combat: 100 },
+                abilities: ['Double-Bladed Uru Broadsword', 'Titan Physiology', 'Tactical Genius', 'Universal Fleet Command'],
+                emblem: `<svg viewBox="0 0 100 100" class="w-full h-full fill-none stroke-current" stroke-width="2.5"><polygon points="50,15 85,40 70,85 30,85 15,40"/><circle cx="50" cy="50" r="12" fill="currentColor" fill-opacity="0.3"/></svg>`
             }
         ];
 
@@ -814,77 +1200,77 @@
          */
         const ARSENAL_DATA = [
             {
-                title: 'Mark LXXXV Nanotech Suit',
-                custodian: 'Tony Stark',
-                classification: 'Bleeding-Edge Cybernetics',
+                title: 'The Nano Gauntlet',
+                custodian: 'Stark, Banner & Rocket',
+                classification: 'Nanotech Cosmic Conduit',
                 accent: '#f43f5e',
-                image: 'https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=1000&q=85',
-                specs: 'Features 3.2 Gigajoules/sec Arc Reactor output. Self-assembling gold-titanium nanoparticle matrix capable of instant morphing into heavy repulsor cannons, lightning refocuser blades, and zero-gravity stabilization thrusters.'
+                image: 'https://images.unsplash.com/photo-1635863138275-d9b33299680b?auto=format&fit=crop&w=1000&q=85',
+                specs: 'Engineered from Stark nanoparticles to house and channel all six Infinity Stones. Features adaptive sizing capable of conforming from Bruce Banner’s massive hand down to Tony Stark’s armor.'
             },
             {
-                title: 'Stormbreaker & Mjolnir',
-                custodian: 'Thor Odinson',
-                classification: 'Nidavellir Uru Dwarven Relics',
+                title: 'Mjolnir & Stormbreaker',
+                custodian: 'Thor Odinson & Steve Rogers',
+                classification: 'Nidavellir Uru Relics',
                 accent: '#60a5fa',
                 image: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1000&q=85',
-                specs: 'Forged in the heart of a dying neutron star by dwarven king Eitri. Able to summon, command, and channel devastating cosmic lightning and independently summon the interdimensional Bifrost Bridge.'
+                specs: 'Dual divine weapons of Asgard. Mjolnir bestows the full power of thunder onto anyone who is worthy, while the battle-axe Stormbreaker independently summons the Bifrost and can cleave cosmic fleets.'
             },
             {
-                title: 'Eye of Agamotto & Cloak',
-                custodian: 'Stephen Strange',
-                classification: 'Mystic Kamar-Taj Containment',
-                accent: '#fbbf24',
-                image: 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1000&q=85',
-                specs: 'Mystical talisman crafted by Earth’s first Sorcerer Supreme to house and direct reality manipulation spells. Paired with a sentient Cloak of Levitation capable of independent tactical maneuver.'
+                title: 'Quantum Tunnel & Suits',
+                custodian: 'Avengers Time Heist Vanguard',
+                classification: 'Pym Particle Temporal Bridge',
+                accent: '#ea580c',
+                image: 'https://images.unsplash.com/photo-1508739773434-c26b3d09e071?auto=format&fit=crop&w=1000&q=85',
+                specs: 'Regulates Pym particle shrinkage past sub-atomic boundaries into the quantum realm, using Stark’s inverse Möbius strip temporal GPS watches to navigate to precise historical time coordinates.'
             },
             {
-                title: 'Kinetic Habit Nanoweave',
-                custodian: 'King T’Challa',
-                classification: 'Wakandan Design Group',
-                accent: '#c084fc',
-                image: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=1000&q=85',
-                specs: 'Sub-molecular Wakandan Vibranium mesh that absorbs ambient kinetic force, storing kinetic momentum safely inside the suit’s molecular lattice, allowing the operative to discharge radial concussive bursts.'
+                title: 'Double-Edged Uru Broadsword',
+                custodian: 'Thanos of Titan',
+                classification: 'Black Order Warlord Armament',
+                accent: '#a855f7',
+                image: 'https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=1000&q=85',
+                specs: 'Forged from unknown hyper-dense interstellar ore (possibly Uru). Possesses sufficient tensile hardness to chip and fracture Captain America’s proto-adamantium vibranium shield in repeated strikes.'
             }
         ];
 
         /**
-         * MULTIVERSE CHRONOLOGY DATA
+         * MULTIVERSE CHRONOLOGY DATA (ENDGAME)
          */
         const CHRONOLOGY_DATA = [
             {
-                era: 'ERA 01 // 1943',
-                title: 'Project Rebirth & The First Avenger',
-                location: 'Brooklyn, New York',
+                era: 'ACT I // 2018',
+                title: 'Ambush on the Garden & The Destroyed Stones',
+                location: 'Planet 0259-S (The Garden)',
+                accent: '#fb7185',
+                summary: 'The surviving Avengers locate Thanos three weeks after the Decimation, only to discover he used the Stones to destroy the Stones. Thor decapitates Thanos in raw grief.'
+            },
+            {
+                era: 'ACT II // 2023',
+                title: 'The Rat, The Quantum Realm & The Möbius Strip',
+                location: 'San Francisco & Stark Eco-Residence',
+                accent: '#ea580c',
+                summary: 'Scott Lang is accidentally released from the Quantum Realm. Tony Stark solves temporal eigenvalues overnight, proving time travel is possible via quantum mechanics.'
+            },
+            {
+                era: 'ACT III // THE TIME HEIST',
+                title: 'Three Chronological Strike Teams',
+                location: 'New York (2012), Asgard (2013), Morag & Vormir (2014)',
                 accent: '#38bdf8',
-                summary: 'Dr. Abraham Erskine’s Super Soldier Serum transforms Steve Rogers, establishing the foundational benchmark for Earth’s costumed defenders.'
+                summary: 'The Avengers scatter across the timeline to retrieve all six Infinity Stones. Natasha Romanoff gives her life on Vormir to secure the Soul Stone.'
             },
             {
-                era: 'ERA 02 // 2008',
-                title: 'The Iron Man Disclosure',
-                location: 'Malibu, California',
-                accent: '#f43f5e',
-                summary: 'Tony Stark reveals the Mark III armor to the global press, initiating Nick Fury’s Avengers Initiative and inaugurating the modern heroic age.'
-            },
-            {
-                era: 'ERA 03 // 2012',
-                title: 'Convergence of the Avengers',
-                location: 'Manhattan, New York',
+                era: 'ACT IV // THE BLIP',
+                title: 'The Nano Gauntlet Activation & Sanctuary II Arrival',
+                location: 'Avengers Compound, Upstate New York',
                 accent: '#34d399',
-                summary: 'Earth’s Mightiest Heroes unite for the first time against an extraterrestrial armada, proving humanity can defend itself across cosmic frontiers.'
+                summary: 'Smart Hulk wields the Nano Gauntlet and snaps his fingers, restoring trillions of lives. Seconds later, 2014 Thanos bombards the facility into ruins.'
             },
             {
-                era: 'ERA 04 // 2018',
-                title: 'Wakanda Opens to the World',
-                location: 'Birnin Zana, Wakanda',
-                accent: '#c084fc',
-                summary: 'King T’Challa reveals Wakanda’s Vibranium technological sovereignty to the United Nations, launching international science outreach centers.'
-            },
-            {
-                era: 'ERA 05 // 2023',
-                title: 'Quantum Endgame & Multiverse Dawn',
-                location: 'Upstate Avengers Compound',
-                accent: '#fbbf24',
-                summary: 'Through temporal quantum navigation and united sacrifice, the Avengers restore half of all life across the cosmos and unlock the Multiverse.'
+                era: 'ACT V // THE BATTLE OF EARTH',
+                title: 'Portals, The Final Stand & Stark’s Sacrifice',
+                location: 'Ruins of Avengers Compound',
+                accent: '#f43f5e',
+                summary: 'Doctor Strange opens portals summoning Wakandans, Asgardians, Masters of the Mystic Arts, and Ravagers. Tony Stark steals the Stones, declares “I am Iron Man,” and snaps Thanos and his army away.'
             }
         ];
 
@@ -893,13 +1279,13 @@
         let currentView = 'showcase';
         let audioCtx = null;
         let isAudioActive = false;
-        let savedBookmarks = JSON.parse(localStorage.getItem('marvel_bookmarks') || '[]');
+        let savedBookmarks = JSON.parse(localStorage.getItem('endgame_bookmarks') || '[]');
         let touchStartX = 0;
 
         /**
-         * Sound Synthesizer (Spatial Web Audio)
+         * Web Audio Synthesizer Feedback
          */
-        function playHapticTone(freq = 440, type = 'sine', duration = 0.15) {
+        function playHapticTone(freq = 440, type = 'sine', duration = 0.12) {
             if (!isAudioActive) return;
             try {
                 if (!audioCtx) {
@@ -914,4 +1300,529 @@
 
                 osc.type = type;
                 osc.frequency.setValueAtTime(freq, now);
-                osc.frequency.exponentialRampToValueAtTime(freq * 1.5
+                osc.frequency.exponentialRampToValueAtTime(freq * 1.4, now + duration);
+
+                gain.gain.setValueAtTime(0.08, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(now);
+                osc.stop(now + duration);
+            } catch (e) {
+                console.warn('Audio feedback failed', e);
+            }
+        }
+
+        function toggleAudio() {
+            isAudioActive = !isAudioActive;
+            const bars = document.querySelectorAll('.wave-bar');
+            bars.forEach(bar => {
+                bar.classList.toggle('bg-zinc-400', !isAudioActive);
+                bar.classList.toggle('bg-emerald-400', isAudioActive);
+            });
+            showToast(isAudioActive ? 'Spatial Audio: Enabled' : 'Spatial Audio: Disabled');
+            if (isAudioActive) playHapticTone(520, 'triangle', 0.2);
+        }
+
+        /**
+         * Render Active Hero to Main Showcase View
+         */
+        function renderShowcase() {
+            const h = HEROES[activeHeroIndex];
+            if (!h) return;
+
+            // Update Root CSS Accent Colors
+            document.documentElement.style.setProperty('--accent', h.accent);
+            document.documentElement.style.setProperty('--accent-rgb', h.accentRgb);
+            document.documentElement.style.setProperty('--accent-glow', `rgba(${h.accentRgb}, 0.35)`);
+
+            // Dynamic Island
+            document.getElementById('islandHeroName').innerText = h.alias;
+            document.getElementById('islandPulse').style.backgroundColor = h.accent;
+
+            // Dossier Metadata
+            document.getElementById('heroNumPill').innerHTML = `
+                <span class="w-1.5 h-1.5 rounded-full" style="background-color: ${h.accent};"></span>
+                NO. ${h.num} // ENDGAME
+            `;
+            document.getElementById('heroSecurityClearance').innerText = `CLEARANCE: ${h.clearance.toUpperCase()}`;
+            document.getElementById('heroPortrait').src = h.image;
+            document.getElementById('heroPortrait').alt = h.alias;
+            document.getElementById('heroPhotoCaption').innerText = h.photoCaption;
+            document.getElementById('heroEmblemSvg').innerHTML = h.emblem;
+
+            // Bookmark button
+            const isBookmarked = savedBookmarks.includes(h.id);
+            const star = document.getElementById('bookmarkStar');
+            if (isBookmarked) {
+                star.setAttribute('fill', '#f59e0b');
+                star.setAttribute('stroke', '#f59e0b');
+                document.getElementById('heroBookmarkBtn').classList.add('text-amber-400');
+            } else {
+                star.setAttribute('fill', 'none');
+                star.setAttribute('stroke', 'currentColor');
+                document.getElementById('heroBookmarkBtn').classList.remove('text-amber-400');
+            }
+
+            // Info tags
+            document.getElementById('heroClassBadge').innerText = h.heroClass;
+            document.getElementById('heroAffiliationBadge').innerText = h.affiliation;
+            document.getElementById('heroOriginBadge').innerText = h.origin;
+            document.getElementById('heroRealName').innerText = h.realName;
+            document.getElementById('heroAlias').innerText = h.alias;
+            document.getElementById('heroQuote').innerText = h.quote;
+            document.getElementById('heroBio').innerText = h.bio;
+
+            // Sliders & Values
+            document.getElementById('valStrength').innerText = h.stats.strength;
+            document.getElementById('barStrength').style.width = `${h.stats.strength}%`;
+
+            document.getElementById('valIntelligence').innerText = h.stats.intelligence;
+            document.getElementById('barIntelligence').style.width = `${h.stats.intelligence}%`;
+
+            document.getElementById('valSpeed').innerText = h.stats.speed;
+            document.getElementById('barSpeed').style.width = `${h.stats.speed}%`;
+
+            document.getElementById('valCombat').innerText = h.stats.combat;
+            document.getElementById('barCombat').style.width = `${h.stats.combat}%`;
+
+            const avgRating = Math.round((h.stats.strength + h.stats.intelligence + h.stats.speed + h.stats.combat) / 4);
+            document.getElementById('heroCombatRating').innerText = `POWER INDEX: ${avgRating} / 100`;
+
+            // Abilities Pills
+            const pillsContainer = document.getElementById('heroGearPills');
+            pillsContainer.innerHTML = '';
+            h.abilities.forEach(ability => {
+                const pill = document.createElement('span');
+                pill.className = 'ios-glass-pill px-3 py-1.5 rounded-xl font-mono text-[11px] text-zinc-300';
+                pill.innerText = ability;
+                pillsContainer.appendChild(pill);
+            });
+
+            // Update Avatar Dock Selection
+            renderAvatarDock();
+        }
+
+        /**
+         * Render Floating Avatar Dock
+         */
+        function renderAvatarDock() {
+            const dock = document.getElementById('iosAvatarDock');
+            dock.innerHTML = '';
+
+            HEROES.forEach((hero, index) => {
+                const isActive = index === activeHeroIndex;
+                const btn = document.createElement('button');
+                btn.onclick = () => selectHero(index);
+                btn.className = `flex items-center gap-2 px-3 py-1.5 rounded-full transition-all duration-300 shrink-0 font-mono text-xs ${isActive
+                        ? 'bg-white/20 text-white shadow-lg border border-white/25 scale-105'
+                        : 'text-zinc-400 hover:text-white hover:bg-white/5'
+                    }`;
+
+                btn.innerHTML = `
+                    <span class="w-2 h-2 rounded-full" style="background-color: ${hero.accent};"></span>
+                    <span class="truncate max-w-[100px]">${hero.alias}</span>
+                `;
+                dock.appendChild(btn);
+
+                if (isActive) {
+                    btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                }
+            });
+        }
+
+        function selectHero(index) {
+            if (index < 0 || index >= HEROES.length) return;
+            activeHeroIndex = index;
+            playHapticTone(580, 'sine', 0.1);
+            renderShowcase();
+        }
+
+        function navigateHero(direction) {
+            activeHeroIndex = (activeHeroIndex + direction + HEROES.length) % HEROES.length;
+            playHapticTone(460, 'sine', 0.1);
+            renderShowcase();
+        }
+
+        /**
+         * Switch Views (Dossier, Roster, Arsenal, Chronology)
+         */
+        function switchView(viewName) {
+            currentView = viewName;
+            playHapticTone(400, 'triangle', 0.15);
+
+            document.querySelectorAll('.app-view').forEach(el => el.classList.add('hidden'));
+            const targetView = document.getElementById(`view-${viewName}`);
+            if (targetView) targetView.classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                const isCurrent = btn.getAttribute('data-tab') === viewName;
+                btn.classList.toggle('nav-tab-active', isCurrent);
+                btn.classList.toggle('text-zinc-400', !isCurrent);
+            });
+
+            if (viewName === 'roster') renderRosterGrid();
+            if (viewName === 'arsenal') renderArsenal();
+            if (viewName === 'chronology') renderChronology();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * Roster Grid & Filtering
+         */
+        let currentRosterFilter = 'ALL';
+
+        function filterRoster(filterGroup) {
+            currentRosterFilter = filterGroup;
+            playHapticTone(500, 'sine', 0.08);
+
+            document.querySelectorAll('.roster-pill').forEach(btn => {
+                const isActive = btn.getAttribute('data-filter') === filterGroup;
+                btn.classList.toggle('nav-tab-active', isActive);
+                if (!isActive) {
+                    btn.classList.add(filterGroup === 'SAVED' ? 'text-amber-400' : 'text-zinc-400');
+                }
+            });
+
+            renderRosterGrid();
+        }
+
+        function renderRosterGrid() {
+            const grid = document.getElementById('rosterCardsGrid');
+            grid.innerHTML = '';
+
+            const filtered = HEROES.filter(h => {
+                if (currentRosterFilter === 'ALL') return true;
+                if (currentRosterFilter === 'SAVED') return savedBookmarks.includes(h.id);
+                return h.filterGroup === currentRosterFilter;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-16 text-center text-zinc-500 font-mono text-sm">
+                        No classified operatives match this filter criteria.
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(hero => {
+                const card = document.createElement('div');
+                card.className = 'ios-glass rounded-3xl p-4 flex flex-col justify-between group hover:border-white/30 transition-all cursor-pointer relative overflow-hidden';
+                card.onclick = () => {
+                    const idx = HEROES.findIndex(x => x.id === hero.id);
+                    selectHero(idx);
+                    switchView('showcase');
+                };
+
+                const isBookmarked = savedBookmarks.includes(hero.id);
+
+                card.innerHTML = `
+                    <div class="relative w-full aspect-[4/5] rounded-2xl overflow-hidden mb-3 bg-zinc-950">
+                        <img src="${hero.image}" alt="${hero.alias}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                        
+                        <button onclick="event.stopPropagation(); toggleBookmarkById('${hero.id}');" class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full ios-glass flex items-center justify-center ${isBookmarked ? 'text-amber-400' : 'text-zinc-400 hover:text-white'}">
+                            ★
+                        </button>
+                        
+                        <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between">
+                            <span class="font-mono text-[10px] text-zinc-300">#${hero.num}</span>
+                            <span class="font-mono text-[10px] uppercase text-zinc-400">${hero.heroClass}</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="font-serif text-xl font-semibold text-white leading-tight group-hover:text-rose-400 transition-colors">${hero.alias}</h4>
+                        <p class="font-mono text-xs text-zinc-400 truncate mt-0.5">${hero.realName}</p>
+                    </div>
+
+                    <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between font-mono text-[11px] text-zinc-400">
+                        <span>${hero.affiliation}</span>
+                        <span class="text-white font-medium">Rating: ${Math.round((hero.stats.strength + hero.stats.intelligence + hero.stats.speed + hero.stats.combat) / 4)}</span>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        /**
+         * Render Classified Arsenal
+         */
+        function renderArsenal() {
+            const grid = document.getElementById('arsenalGrid');
+            grid.innerHTML = '';
+
+            ARSENAL_DATA.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'ios-glass rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between border border-white/15 relative overflow-hidden group';
+
+                card.innerHTML = `
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="ios-glass-pill px-3 py-1 rounded-full font-mono text-[10px] tracking-wider uppercase text-zinc-300">${item.classification}</span>
+                            <span class="font-mono text-xs text-zinc-400">Custodian: <strong class="text-white">${item.custodian}</strong></span>
+                        </div>
+                        <h3 class="font-serif text-3xl font-semibold text-white">${item.title}</h3>
+                        <p class="font-sans text-sm text-zinc-300 leading-relaxed font-light">${item.specs}</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between font-mono text-xs text-zinc-400">
+                        <span>SECURITY LEVEL 10</span>
+                        <span class="text-white">QUANTUM CERTIFIED</span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        /**
+         * Render Chronology
+         */
+        function renderChronology() {
+            const list = document.getElementById('chronologyList');
+            list.innerHTML = '';
+
+            CHRONOLOGY_DATA.forEach(c => {
+                const item = document.createElement('div');
+                item.className = 'relative pl-6 sm:pl-8 group';
+
+                item.innerHTML = `
+                    <div class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full border-2 border-zinc-950 transition-all duration-300 group-hover:scale-125" style="background-color: ${c.accent};"></div>
+                    <div>
+                        <span class="font-mono text-xs uppercase tracking-widest text-zinc-400">${c.era} • ${c.location}</span>
+                        <h4 class="font-serif text-2xl font-semibold text-white mt-0.5">${c.title}</h4>
+                        <p class="font-sans text-sm text-zinc-300 mt-2 leading-relaxed font-light">${c.summary}</p>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        /**
+         * Deep Dossier Bottom Sheet
+         */
+        function openDeepSheet() {
+            const h = HEROES[activeHeroIndex];
+            if (!h) return;
+
+            playHapticTone(620, 'sine', 0.15);
+            document.getElementById('sheetTitle').innerText = h.alias;
+            document.getElementById('sheetRealName').innerText = h.realName;
+            document.getElementById('sheetClass').innerText = `${h.heroClass} // ${h.affiliation}`;
+            document.getElementById('sheetTacticalAnalysis').innerText = h.tacticalAnalysis;
+            document.getElementById('sheetAppearance').innerText = h.appearance;
+            document.getElementById('sheetClearance').innerText = h.clearance;
+
+            const missionList = document.getElementById('sheetMissionLogs');
+            missionList.innerHTML = '';
+            h.missions.forEach(m => {
+                const row = document.createElement('div');
+                row.className = 'ios-glass p-3 rounded-xl font-mono text-xs text-zinc-300 border-l-2';
+                row.style.borderLeftColor = h.accent;
+                row.innerText = m;
+                missionList.appendChild(row);
+            });
+
+            document.getElementById('iosSheetBackdrop').classList.remove('closed');
+            document.getElementById('iosSheet').classList.remove('closed');
+        }
+
+        function closeDeepSheet() {
+            playHapticTone(360, 'sine', 0.1);
+            document.getElementById('iosSheetBackdrop').classList.add('closed');
+            document.getElementById('iosSheet').classList.add('closed');
+        }
+
+        /**
+         * Spotlight Search
+         */
+        function toggleSearchModal(show) {
+            const backdrop = document.getElementById('searchBackdrop');
+            const box = document.getElementById('searchBox');
+            const input = document.getElementById('searchInput');
+
+            if (show) {
+                playHapticTone(480, 'sine', 0.1);
+                backdrop.classList.remove('pointer-events-none', 'opacity-0');
+                backdrop.classList.add('opacity-100');
+                box.classList.remove('scale-95');
+                box.classList.add('scale-100');
+                setTimeout(() => input.focus(), 100);
+                handleSearch(input.value);
+            } else {
+                backdrop.classList.add('pointer-events-none', 'opacity-0');
+                backdrop.classList.remove('opacity-100');
+                box.classList.add('scale-95');
+                box.classList.remove('scale-100');
+                input.value = '';
+            }
+        }
+
+        function handleSearch(query) {
+            const results = document.getElementById('searchResults');
+            results.innerHTML = '';
+            const q = query.trim().toLowerCase();
+
+            const matches = HEROES.filter(h =>
+                h.alias.toLowerCase().includes(q) ||
+                h.realName.toLowerCase().includes(q) ||
+                h.heroClass.toLowerCase().includes(q) ||
+                h.origin.toLowerCase().includes(q) ||
+                h.abilities.some(a => a.toLowerCase().includes(q)) ||
+                h.bio.toLowerCase().includes(q)
+            );
+
+            if (matches.length === 0) {
+                results.innerHTML = `<div class="p-4 text-center text-zinc-500 font-mono text-xs">No matching operative dossiers found.</div>`;
+                return;
+            }
+
+            matches.forEach(m => {
+                const row = document.createElement('div');
+                row.className = 'p-3 rounded-2xl hover:bg-white/10 flex items-center justify-between cursor-pointer transition-colors';
+                row.onclick = () => {
+                    const idx = HEROES.findIndex(x => x.id === m.id);
+                    selectHero(idx);
+                    toggleSearchModal(false);
+                    switchView('showcase');
+                };
+
+                row.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${m.accent};"></span>
+                        <div>
+                            <span class="font-serif font-medium text-white">${m.alias}</span>
+                            <span class="block font-mono text-[10px] text-zinc-400">${m.realName} • ${m.heroClass}</span>
+                        </div>
+                    </div>
+                    <span class="font-mono text-xs text-zinc-400">#${m.num}</span>
+                `;
+                results.appendChild(row);
+            });
+        }
+
+        /**
+         * Bookmark Toggles
+         */
+        function toggleBookmarkActiveHero() {
+            const h = HEROES[activeHeroIndex];
+            toggleBookmarkById(h.id);
+            renderShowcase();
+        }
+
+        function toggleBookmarkById(id) {
+            const idx = savedBookmarks.indexOf(id);
+            if (idx > -1) {
+                savedBookmarks.splice(idx, 1);
+                showToast('Removed from Classified Bookmarks');
+            } else {
+                savedBookmarks.push(id);
+                showToast('Saved to Classified Bookmarks');
+            }
+            localStorage.setItem('endgame_bookmarks', JSON.stringify(savedBookmarks));
+            playHapticTone(650, 'triangle', 0.15);
+            if (currentView === 'roster') renderRosterGrid();
+            if (currentView === 'showcase') renderShowcase();
+        }
+
+        /**
+         * Share / Copy Dossier Telemetry
+         */
+        function shareDossier() {
+            const h = HEROES[activeHeroIndex];
+            const payload = `MARVEL 616 // DOSSIER NO. ${h.num}\nALIAS: ${h.alias} (${h.realName})\nCLASS: ${h.heroClass}\nCLEARANCE: ${h.clearance}\nQUOTE: ${h.quote}\nBATTLE RATING: ${Math.round((h.stats.strength + h.stats.intelligence + h.stats.speed + h.stats.combat) / 4)}/100`;
+
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(payload).then(() => {
+                    showToast('Telemetry Copied to Clipboard');
+                });
+            } else {
+                showToast('Telemetry Captured');
+            }
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('iosToast');
+            const msgEl = document.getElementById('toastMessage');
+            msgEl.innerText = message;
+
+            toast.classList.remove('hidden-toast');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add('hidden-toast');
+            }, 2600);
+        }
+
+        /**
+         * 3D Holographic Tilt Physics
+         */
+        const card3D = document.getElementById('heroCard3D');
+        const glare = document.getElementById('cardGlare');
+
+        if (card3D) {
+            card3D.addEventListener('mousemove', (e) => {
+                if (window.innerWidth < 768) return;
+                const rect = card3D.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                const rotateX = ((y - centerY) / centerY) * -6;
+                const rotateY = ((x - centerX) / centerX) * 6;
+
+                card3D.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.008, 1.008, 1.008)`;
+
+                glare.style.opacity = '0.7';
+                glare.style.background = `radial-gradient(circle at ${(x / rect.width) * 100}% ${(y / rect.height) * 100}%, rgba(255, 255, 255, 0.15) 0%, transparent 60%)`;
+            });
+
+            card3D.addEventListener('mouseleave', () => {
+                card3D.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
+                glare.style.opacity = '0';
+            });
+        }
+
+        /**
+         * Mobile Swipe & Keyboard Hotkeys
+         */
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeDeepSheet();
+                toggleSearchModal(false);
+            } else if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+                e.preventDefault();
+                toggleSearchModal(true);
+            } else if (currentView === 'showcase') {
+                if (e.key === 'ArrowRight') navigateHero(1);
+                if (e.key === 'ArrowLeft') navigateHero(-1);
+            }
+        });
+
+        window.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].clientX;
+        }, { passive: true });
+
+        window.addEventListener('touchend', (e) => {
+            const touchEndX = e.changedTouches[0].clientX;
+            const diff = touchEndX - touchStartX;
+            if (currentView === 'showcase' && Math.abs(diff) > 75) {
+                if (diff < 0) navigateHero(1);
+                else navigateHero(-1);
+            }
+        }, { passive: true });
+
+        // Initialize App on DOM Ready
+        document.addEventListener('DOMContentLoaded', () => {
+            renderShowcase();
+            renderAvatarDock();
+        });
+    </script>
+</body>
+
+</html>
